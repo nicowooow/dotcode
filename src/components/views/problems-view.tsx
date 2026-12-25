@@ -1,11 +1,16 @@
 import { sampleProblems } from "../../assets/data/sample-workspace";
 import styles from "../../assets/css/views.module.css";
 import { useWorkbench } from "../../feature/workbench/workbench-context";
+import { useWorkspace } from "../../feature/workspace/workspace-store";
 import UseSvg from "../ux/use-svg";
 
 /** Errores y avisos del proyecto, con salto a su línea. */
 export function ProblemsView() {
   const { openFile } = useWorkbench();
+  const { root } = useWorkspace();
+  if (root !== null) {
+    return <p className={styles.emptyNote}>Todavía no se analiza el código.</p>;
+  }
   return sampleProblems.map((problem) => (
     <button
       key={`${problem.path}:${problem.line}`}

@@ -4,13 +4,11 @@ import type {
 } from "../../components/layout/interfaces/workbench";
 
 /**
- * Datos de ejemplo para maquetar la interfaz. Cuando exista el backend,
- * los archivos vendrán del disco y los problemas del servidor de lenguaje.
+ * Proyecto de ejemplo: es lo que se ve mientras no se abra una carpeta.
  */
-export const sampleFiles: IWorkspaceFile[] = [
+export const sampleFiles: (IWorkspaceFile & { content: string })[] = [
   {
     path: "src/main.ts",
-    language: "TypeScript",
     status: "M",
     content: `import { createServer } from "./server";
 import { loadConfig } from "./config";
@@ -35,7 +33,6 @@ main().catch((error) => {
   },
   {
     path: "src/server.ts",
-    language: "TypeScript",
     content: `import type { Config } from "./config";
 
 export interface Route {
@@ -71,7 +68,6 @@ export function createServer(config: Config) {
   },
   {
     path: "src/config.ts",
-    language: "TypeScript",
     status: "U",
     content: `export interface Config {
   name: string;
@@ -88,7 +84,6 @@ export async function loadConfig(path: string): Promise<Config> {
   },
   {
     path: "src/styles/app.css",
-    language: "CSS",
     content: `/* Estilos base */
 :root {
   --accent: #6cb3b5;
@@ -103,7 +98,6 @@ export async function loadConfig(path: string): Promise<Config> {
   },
   {
     path: "app.json",
-    language: "JSON",
     content: `{
   "name": "ejemplo",
   "port": 8080,
@@ -113,7 +107,6 @@ export async function loadConfig(path: string): Promise<Config> {
   },
   {
     path: "README.md",
-    language: "Markdown",
     content: `# Proyecto de ejemplo
 
 Estos archivos solo sirven para maquetar la interfaz.

@@ -1,0 +1,37 @@
+/* Aviso flotante, encima de la barra de estado. */
+
+.notice {
+    position: fixed;
+    right: 16px;
+    bottom: 36px;
+    z-index: 40;
+    max-width: min(420px, calc(100vw - 32px));
+    padding: 12px 14px;
+    border: 1px solid var(--editorWidget-border);
+    border-radius: 8px;
+    background-color: var(--editorWidget-background);
+    color: var(--foreground);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.35);
+}
+
+.notice div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.notice button {
+    padding: 4px 10px;
+    border-radius: 5px;
+    background-color: var(--button-background);
+    color: var(--button-foreground);
+}
+
+.notice button:hover {
+    background-color: var(--toolbar-hoverBackground);
+    color: var(--toolbar-hoverForeground);
+}
