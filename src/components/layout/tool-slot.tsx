@@ -13,8 +13,9 @@ const CLOSE_MS = 200;
  * cerrar, así el editor se desplaza de forma continua.
  */
 export function ToolSlot({ side }: { side: ToolWindowSide }) {
-  const { state, dispatch } = useWorkbench();
-  const id = state.openTools[side];
+  const { state, dispatch, hidden } = useWorkbench();
+  const open = state.openTools[side];
+  const id = open && !hidden.includes(open) ? open : null;
   const size = state.sizes[side];
 
   // Al cerrar, el último panel sigue visible hasta que el hueco desaparece.

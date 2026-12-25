@@ -5,12 +5,15 @@ import { usePartDrag } from "../../feature/workbench/part-drag";
 import { toolWindows } from "../../feature/workbench/tool-windows";
 import { useWorkbench } from "../../feature/workbench/workbench-context";
 import UseSvg from "../ux/use-svg";
+import { DatabaseView } from "../views/database-view";
 import { DocsView } from "../views/docs-view";
 import { ExplorerView } from "../views/explorer-view";
 import { GitView } from "../views/git-view";
 import { OutlineView } from "../views/outline-view";
 import { ProblemsView } from "../views/problems-view";
 import { SearchView } from "../views/search-view";
+import { SettingsView } from "../views/settings-view";
+import { SnippetsView } from "../views/snippets-view";
 import { TerminalView } from "../views/terminal-view";
 import type { ToolWindowId } from "./interfaces/workbench";
 
@@ -20,9 +23,12 @@ const TOOL_VIEWS: Record<ToolWindowId, ComponentType> = {
   search: SearchView,
   git: GitView,
   outline: OutlineView,
+  database: DatabaseView,
   docs: DocsView,
   terminal: TerminalView,
   problems: ProblemsView,
+  settings: SettingsView,
+  snippets: SnippetsView,
 };
 
 /** Contenido de un panel, sin marco. Sirve para cualquier ventana. */

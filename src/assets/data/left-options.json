@@ -2,7 +2,12 @@
   {
     "label": "Ejecutar",
     "href": "#ejecutar",
-    "items": ["run.start", "run.debug", "-", "view.terminal"]
+    "items": ["run.start", "run.debug", "database.run", "-", "view.terminal"]
+  },
+  {
+    "label": "Ventana",
+    "href": "#ventana",
+    "items": ["window.new", "window.profiles", "-", "window.detachTab", "window.dockAll", "-", "view.resetLayout", "view.reload"]
   },
   {
     "label": "Ayuda",

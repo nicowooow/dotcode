@@ -7,9 +7,12 @@ export type ToolWindowId =
   | "search"
   | "git"
   | "outline"
+  | "database"
   | "docs"
   | "terminal"
-  | "problems";
+  | "problems"
+  | "settings"
+  | "snippets";
 
 /** Ventana de herramientas (concepto de JetBrains) anclada a un lado. */
 export interface IToolWindow {
@@ -19,7 +22,8 @@ export interface IToolWindow {
   /** Nombre del símbolo en public/svg/icons.svg, sin el prefijo "icon-". */
   icon: string;
   /** Atajo que la muestra u oculta, p. ej. "Alt+1". */
-  keys: string;
+  keys?: string;
+  otherKeys?: string[];
 }
 
 /**
@@ -33,15 +37,15 @@ export interface ICommand {
   /** Qué hace, en una frase; se muestra en el panel Documentación. */
   description: string;
   keys?: string;
+  /** Atajos que también valen (los de otros editores); no salen en los menús. */
+  otherKeys?: string[];
   /** Sin `run`, el comando sale desactivado: su parte aún no existe. */
   run?: () => void;
 }
 
-/** Archivo del espacio de trabajo. */
+/** Archivo del espacio de trabajo; su texto está en workspace-store.ts. */
 export interface IWorkspaceFile {
   path: string;
-  language: string;
-  content: string;
   /** Estado en git: modificado o sin seguimiento. */
   status?: "M" | "U";
 }

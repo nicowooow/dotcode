@@ -1,12 +1,17 @@
 import styles from "../../assets/css/views.module.css";
 import { useWorkbench } from "../../feature/workbench/workbench-context";
+import { useWorkspace } from "../../feature/workspace/workspace-store";
 import { FileIcon } from "../ui/file-icon";
 
 /** Cambios pendientes. El commit queda desactivado hasta tener backend. */
 export function GitView() {
   const { files, openFile } = useWorkbench();
+  const { root } = useWorkspace();
   const changes = files.filter((file) => file.status);
 
+  if (root !== null) {
+    return <p className={styles.emptyNote}>Git todavía no está conectado.</p>;
+  }
   return (
     <div className={styles.padded}>
       <textarea

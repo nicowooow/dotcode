@@ -1,24 +1,63 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "../../assets/css/command-palette.module.css";
+import { isForLanguage, useSnippets } from "../../feature/snippets/snippet-store";
+import { ACTIONS_PREFIX, NEW_FILE_PREFIX } from "../../feature/workbench/commands";
+import { withProjectSnippets } from "../../feature/project/technologies";
 import { useWorkbench } from "../../feature/workbench/workbench-context";
+import { languageOf } from "../../feature/workspace/languages";
+import { pathProblem, useWorkspace } from "../../feature/workspace/workspace-store";
 import UseSvg from "../ux/use-svg";
 import { FileIcon } from "./file-icon";
 
 /**
  * Buscador central: archivos y comandos juntos («Search Everywhere» de
- * JetBrains) o, si el texto empieza por «>», solo comandos (VSCode).
+ * JetBrains) o, si el texto empieza por «>», solo comandos (VSCode); con «$»,
+ * los snippets del archivo activo. Ctrl+N y Ctrl+. la abren para crear un
+ * archivo y con las acciones del editor.
  */
 export function CommandPalette({ initialQuery }: { initialQuery: string }) {
-  const { files, commands, openFile, closePalette } = useWorkbench();
+  const { files, commands, activePath, openFile, newFile, insertSnippet, closePalette } =
+    useWorkbench();
+  const { technologies } = useWorkspace();
+  const snippets = withProjectSnippets(useSnippets().snippets, technologies);
   const [query, setQuery] = useState(initialQuery);
   const [selected, setSelected] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);
 
   const onlyCommands = query.startsWith(">");
-  const text = query.replace(/^>/, "").trim().toLowerCase();
+  const onlySnippets = query.startsWith("$");
+  const language = activePath ? languageOf(activePath)?.name : undefined;
+  const isNewFile = query.startsWith(NEW_FILE_PREFIX.trim());
+  const onlyActions = query.startsWith(ACTIONS_PREFIX.trim());
+  const text = query
+    .replace(/^[>$]/, "")
+    .replace(onlyActions ? ACTIONS_PREFIX.trim() : "", "")
+    .trim()
+    .toLowerCase();
+  const newPath = query.slice(NEW_FILE_PREFIX.trim().length).trim().replace(/\\/g, "/");
+  const newPathProblem = isNewFile ? pathProblem(newPath) : null;
 
   const results = [
-    ...(onlyCommands ? [] : files)
+    ...(isNewFile && !newPathProblem ? [newPath] : []).map((path) => ({
+      id: path,
+      icon: <FileIcon path={path} />,
+      title: files.some((file) => file.path === path) ? "Ya existe: abrir" : "Crear",
+      detail: path,
+      keys: undefined as string | undefined,
+      run: () => newFile(path),
+    })),
+    ...(onlySnippets ? snippets : [])
+      .filter((item) => isForLanguage(item, language))
+      .filter((item) => `${item.prefix} ${item.name}`.toLowerCase().includes(text))
+      .map((item) => ({
+        id: item.id,
+        icon: <UseSvg icon="snippet" titleSvg="Snippet" className="size-4" />,
+        title: item.prefix,
+        detail: item.name,
+        keys: undefined as string | undefined,
+        run: () => insertSnippet(item.body),
+      })),
+    ...(onlyCommands || onlySnippets || onlyActions || isNewFile ? [] : files)
       .filter((file) => file.path.toLowerCase().includes(text))
       .map((file) => ({
         id: file.path,
@@ -28,7 +67,12 @@ export function CommandPalette({ initialQuery }: { initialQuery: string }) {
         keys: undefined as string | undefined,
         run: () => openFile(file.path),
       })),
-    ...commands
+    ...(onlySnippets || isNewFile ? [] : commands)
+      .filter(({ id, category }) =>
+        onlyActions
+          ? /^(Editar|Selección|Snippets)$/.test(category) && id !== "edit.actions"
+          : true,
+      )
       .filter((command) => command.run && !command.id.startsWith("nav.search"))
       .filter((command) =>
         `${command.category} ${command.title}`.toLowerCase().includes(text),
@@ -66,7 +110,7 @@ export function CommandPalette({ initialQuery }: { initialQuery: string }) {
         <input
           autoFocus
           value={query}
-          placeholder="Busca archivos y comandos. Escribe > para ver solo comandos"
+          placeholder="Busca archivos y comandos. Escribe > para ver solo comandos y $ para los snippets"
           aria-label="Buscar archivos y comandos"
           className={styles.input}
           onChange={(event) => {
@@ -101,7 +145,10 @@ export function CommandPalette({ initialQuery }: { initialQuery: string }) {
             </div>
           ))}
           {results.length === 0 && (
-            <p className={styles.empty}>Nada coincide con «{text}».</p>
+            <p className={styles.empty}>
+              {newPathProblem ??
+                (text ? `Nada coincide con «${text}».` : "Aún no hay snippets para este archivo.")}
+            </p>
           )}
         </div>
       </div>

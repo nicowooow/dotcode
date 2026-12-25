@@ -4,6 +4,7 @@ import { parsePart, partTitle } from "../../feature/workbench/layout-reducer";
 import { usePartDrag } from "../../feature/workbench/part-drag";
 import { toolWindows } from "../../feature/workbench/tool-windows";
 import { useWorkbench } from "../../feature/workbench/workbench-context";
+import { isDirty, useWorkspace } from "../../feature/workspace/workspace-store";
 import type { PartId } from "../layout/interfaces/layout";
 import UseSvg from "../ux/use-svg";
 import { FileIcon } from "./file-icon";
@@ -30,6 +31,7 @@ export function PartTabs({
 }) {
   const { dispatch, previewPart } = useWorkbench();
   const { partProps } = usePartDrag();
+  const { docs } = useWorkspace();
   const listRef = useFlip<HTMLDivElement>();
   const close = (part: PartId) => dispatch({ type: "closePart", part });
 
@@ -38,6 +40,8 @@ export function PartTabs({
       {parts.map((part) => {
         const isActive = part === active;
         const title = partTitle(part);
+        const parsed = parsePart(part);
+        const isUnsaved = parsed.kind === "file" && isDirty(docs[parsed.path]);
         return (
           <div
             key={part}
@@ -45,8 +49,9 @@ export function PartTabs({
             role="tab"
             tabIndex={0}
             title={part.slice(5)}
-            aria-label={title}
+            aria-label={isUnsaved ? `${title}, sin guardar` : title}
             aria-selected={isActive}
+            data-unsaved={isUnsaved || undefined}
             data-preview={previewPart === part || undefined}
             className={`${tabBarStyles.tab} ${isActive ? tabBarStyles.tabActive : ""}`}
             onClick={() => dispatch({ type: "activatePart", part })}

@@ -1,12 +1,16 @@
+import { useEffect } from "react";
 import styles from "../../assets/css/editor.module.css";
 import tabBarStyles from "../../assets/css/tab-bar.module.css";
 import { filePart } from "../../feature/workbench/layout-reducer";
+import { useStyle } from "../../feature/style/style-context";
 import { useWorkbench } from "../../feature/workbench/workbench-context";
-import { CodeView } from "../ui/code-view";
+import { loadDocument, useWorkspace } from "../../feature/workspace/workspace-store";
+import { CodeEditor } from "../ui/code-editor";
 import { PartTabs } from "../ui/part-tabs";
 
 /** Comandos que se ofrecen cuando no hay archivos abiertos. */
 const WELCOME_COMMANDS = [
+  "file.openFolder",
   "nav.searchEverywhere",
   "nav.goToFile",
   "nav.commands",
@@ -15,17 +19,27 @@ const WELCOME_COMMANDS = [
 
 /** Un archivo: su ruta y su código. Sirve para cualquier ventana. */
 export function FileView({ path }: { path: string }) {
-  const { files, state, openFile } = useWorkbench();
-  const file = files.find((item) => item.path === path);
-  if (!file) return null;
+  const { root, docs, errors, isReady } = useWorkspace();
+  const { settings } = useStyle();
+  const document = docs[path];
+  const error = errors[path];
+
+  useEffect(() => {
+    if (isReady && !document && !error) void loadDocument(path);
+  }, [root, path, document, error, isReady]);
+
   return (
     <>
-      <div className={styles.breadcrumbs}>{path.split("/").join(" › ")}</div>
-      <CodeView
-        file={file}
-        cursorLine={state.cursorLines[path] ?? 1}
-        onLineClick={(line) => openFile(path, line)}
-      />
+      {settings.breadcrumbs && (
+        <div className={styles.breadcrumbs}>{path.split("/").join(" › ")}</div>
+      )}
+      {isReady && document ? (
+        <CodeEditor key={`${root}/${path}`} path={path} text={document.text} />
+      ) : (
+        <p role="status" className={styles.message}>
+          {error ? `No se pudo abrir. ${error}` : "Abriendo…"}
+        </p>
+      )}
     </>
   );
 }
@@ -53,7 +67,7 @@ export function EditorArea() {
             return (
               <button key={id} type="button" onClick={command.run}>
                 <span>{command.title}</span>
-                <kbd>{command.keys}</kbd>
+                {command.keys && <kbd>{command.keys}</kbd>}
               </button>
             );
           })}

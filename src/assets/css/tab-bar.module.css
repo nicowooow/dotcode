@@ -215,3 +215,14 @@
     text-align: center;
     padding: 0 24px;
 }
+
+/* Archivo sin guardar: un punto junto al nombre. */
+.tab[data-unsaved] .tabTitle::after {
+    content: " ●";
+    color: var(--tab-activeBorder);
+}
+
+/* Con imagen de fondo ya la atenúa .workbench. */
+:global([data-background="on"]) :is(.tabBar, .tab:not(.tabActive, :hover)) {
+    background-color: transparent;
+}

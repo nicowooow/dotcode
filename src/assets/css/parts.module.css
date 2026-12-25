@@ -79,3 +79,12 @@
     overflow: auto;
     padding: 6px;
 }
+
+/* Con imagen de fondo: ver App.css. */
+:global([data-background="on"]) .detached {
+    background-color: color-mix(in srgb, var(--editor-background) var(--surface-opacity), transparent);
+}
+
+:global([data-background="on"]) .detachedHeader {
+    background-color: transparent;
+}

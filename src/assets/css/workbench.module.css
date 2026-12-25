@@ -133,12 +133,6 @@
     border-radius: 3px 0 0 3px;
 }
 
-.settingsButton {
-    flex: none;
-    align-self: center;
-    margin-top: 4px;
-}
-
 /* Punto: el panel está abierto en otra ventana. */
 .stripeButton[data-detached]::after {
     content: "";
@@ -267,4 +261,14 @@
     align-items: center;
     gap: 16px;
     padding: 0 8px;
+}
+
+/* Con imagen de fondo la atenúa toda la zona a la vez: si lo hiciera cada
+   panel, en los huecos entre ellos saldrían rayas brillantes. */
+:global([data-background="on"]) .workbench {
+    background-color: color-mix(in srgb, var(--editor-background) var(--surface-opacity), transparent);
+}
+
+:global([data-background="on"]) .toolWindow {
+    background-color: transparent;
 }

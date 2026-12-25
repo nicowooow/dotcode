@@ -1,4 +1,5 @@
 import type {
+  ILayout,
   IWorkbenchState,
   PartId,
   WorkbenchAction,
@@ -7,10 +8,13 @@ import type {
   ToolWindowId,
   ToolWindowSide,
 } from "../../components/layout/interfaces/workbench";
+import { saveTabs } from "../project/projects";
 import { toolWindows } from "./tool-windows";
 
 const SIDES: ToolWindowSide[] = ["left", "right", "bottom"];
-const STORAGE_KEY = "dotcode.layout";
+export const LAYOUT_KEY = "dotcode.layout";
+/** Pestañas cerradas que se recuerdan. */
+const MAX_CLOSED = 30;
 
 export const toolPart = (id: ToolWindowId): PartId => `tool:${id}`;
 export const filePart = (path: string): PartId => `file:${path}`;
@@ -41,7 +45,7 @@ export function windowOf(state: IWorkbenchState, part: PartId) {
   return state.detached.find((item) => item.parts.includes(part));
 }
 
-function defaultLayout() {
+function defaultLayout(): ILayout {
   const toolSides = { left: [], right: [], bottom: [] } as IWorkbenchState["toolSides"];
   for (const tool of toolWindows) toolSides[tool.side].push(tool.id);
   return {
@@ -50,39 +54,50 @@ function defaultLayout() {
     lastTools: { left: "docs", right: "explorer", bottom: "terminal" },
     toolsBeforeFocus: { left: null, right: "explorer", bottom: "terminal" },
     sizes: { left: 280, right: 260, bottom: 180 },
-  } satisfies Partial<IWorkbenchState>;
+  };
 }
 
-/** Estado inicial, con la disposición guardada en la sesión anterior. */
-export function loadState(): IWorkbenchState {
-  const state: IWorkbenchState = {
-    openPaths: ["src/main.ts", "src/server.ts"],
-    activePath: "src/main.ts",
-    cursorLines: {},
-    detached: [],
-    ...defaultLayout(),
-  };
+/** Disposición guardada en la sesión anterior o la de serie. */
+export function loadLayout(): ILayout {
+  const layout = defaultLayout();
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
-    if (!saved) return state;
-    // Solo vale si coloca cada panel exactamente una vez: así no se pierde
-    // ninguno cuando cambia el registro entre versiones.
-    const placed = SIDES.flatMap((side) => saved.toolSides[side]).sort();
-    const known = toolWindows.map((tool) => tool.id).sort();
-    if (placed.join() !== known.join()) return state;
-    return { ...state, ...saved };
+    const saved = JSON.parse(localStorage.getItem(LAYOUT_KEY) ?? "null") as ILayout | null;
+    if (!saved) return layout;
+    // Un panel nuevo en esta versión se añade en su lado; el resto se respeta.
+    const placed: ToolWindowId[] = SIDES.flatMap((side) => saved.toolSides[side]);
+    for (const { id, side } of toolWindows) {
+      if (!placed.includes(id)) saved.toolSides[side].push(id);
+    }
+    if (new Set(placed).size !== placed.length) return layout;
+    if (placed.some((id) => !toolWindows.some((tool) => tool.id === id))) return layout;
+    return { ...layout, ...pickLayout(saved) };
   } catch {
-    return state;
+    return layout;
   }
 }
 
-/** Guarda la disposición de los paneles (no los archivos abiertos). */
-export function saveLayout(state: IWorkbenchState) {
-  const { toolSides, openTools, lastTools, toolsBeforeFocus, sizes } = state;
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify({ toolSides, openTools, lastTools, toolsBeforeFocus, sizes }),
-  );
+const pickLayout = (source: ILayout): ILayout => {
+  const { toolSides, openTools, lastTools, toolsBeforeFocus, sizes } = source;
+  return { toolSides, openTools, lastTools, toolsBeforeFocus, sizes };
+};
+
+/** Estado inicial. Las pestañas llegan después, con su proyecto. */
+export const loadState = (): IWorkbenchState => ({
+  project: null,
+  openPaths: [],
+  activePath: null,
+  closedPaths: [],
+  cursorLines: {},
+  jump: null,
+  detached: [],
+  ...loadLayout(),
+});
+
+/** Guarda la disposición de los paneles y las pestañas del proyecto. */
+export function saveState(state: IWorkbenchState) {
+  localStorage.setItem(LAYOUT_KEY, JSON.stringify(pickLayout(state)));
+  const { project, openPaths, activePath, closedPaths } = state;
+  if (project !== null) saveTabs(project, { openPaths, activePath, closedPaths });
 }
 
 /** Inserta un elemento delante de otro; al final si ese otro no está. */
@@ -121,6 +136,13 @@ function removePart(state: IWorkbenchState, part: PartId): IWorkbenchState {
   return { ...state, detached, openTools };
 }
 
+/** Apunta los archivos que se cierran, para poder reabrirlos. */
+function rememberClosed(state: IWorkbenchState, parts: PartId[]): IWorkbenchState {
+  const paths = parts.map(parsePart).flatMap((part) => (part.kind === "file" ? part.path : []));
+  const others = state.closedPaths.filter((path) => !paths.includes(path));
+  return { ...state, closedPaths: [...others, ...paths].slice(-MAX_CLOSED) };
+}
+
 function showTool(
   state: IWorkbenchState,
   id: ToolWindowId,
@@ -140,9 +162,15 @@ export function layoutReducer(
   switch (action.type) {
     case "openFile": {
       const { path, line } = action;
-      const next = line
-        ? { ...state, cursorLines: { ...state.cursorLines, [path]: line } }
-        : state;
+      const closedPaths = state.closedPaths.filter((item) => item !== path);
+      const next: IWorkbenchState = line
+        ? {
+            ...state,
+            closedPaths,
+            cursorLines: { ...state.cursorLines, [path]: line },
+            jump: { id: (state.jump?.id ?? 0) + 1, path, line },
+          }
+        : { ...state, closedPaths };
       if (windowOf(state, filePart(path))) {
         return layoutReducer(next, { type: "activatePart", part: filePart(path) });
       }
@@ -152,6 +180,24 @@ export function layoutReducer(
           ? next.openPaths
           : [...next.openPaths, path],
         activePath: path,
+      };
+    }
+    case "setCursor":
+      return {
+        ...state,
+        cursorLines: { ...state.cursorLines, [action.path]: action.line },
+      };
+    case "openProject": {
+      const files = [
+        ...state.openPaths.map(filePart),
+        ...state.detached.flatMap((item) => item.parts),
+      ].filter((part) => parsePart(part).kind === "file");
+      return {
+        ...files.reduce(removePart, state),
+        project: action.project,
+        ...action.tabs,
+        cursorLines: {},
+        jump: null,
       };
     }
     case "activatePart": {
@@ -170,9 +216,17 @@ export function layoutReducer(
         : showTool(state, parsed.id, toolSide(state, parsed.id));
     }
     case "closePart":
-      return removePart(state, action.part);
+      return rememberClosed(removePart(state, action.part), [action.part]);
     case "closeAllFiles":
-      return { ...state, openPaths: [], activePath: null };
+      return {
+        ...rememberClosed(state, state.openPaths.map(filePart)),
+        openPaths: [],
+        activePath: null,
+      };
+    case "reopenFile": {
+      const path = state.closedPaths[state.closedPaths.length - 1];
+      return path ? layoutReducer(state, { type: "openFile", path }) : state;
+    }
     case "toggleTool": {
       const part = toolPart(action.id);
       const isOpen = Object.values(state.openTools).includes(action.id);
@@ -181,12 +235,13 @@ export function layoutReducer(
         : layoutReducer(state, { type: "activatePart", part });
     }
     case "toggleSide": {
-      const { side } = action;
-      if (state.openTools[side]) {
+      const { side, hidden = [] } = action;
+      const open = state.openTools[side];
+      if (open && !hidden.includes(open)) {
         return { ...state, openTools: { ...state.openTools, [side]: null } };
       }
       const docked = state.toolSides[side].filter(
-        (id) => !windowOf(state, toolPart(id)),
+        (id) => !hidden.includes(id) && !windowOf(state, toolPart(id)),
       );
       const last = state.lastTools[side];
       const id = last && docked.includes(last) ? last : docked[0];
@@ -217,7 +272,7 @@ export function layoutReducer(
         (next, item) => layoutReducer(next, { type: "dockWindow", window: item.id }),
         state,
       );
-      return { ...docked, ...defaultLayout() };
+      return { ...docked, ...(action.layout ?? defaultLayout()) };
     }
     case "moveTool": {
       const { id, side, before = null } = action;
@@ -289,7 +344,10 @@ export function layoutReducer(
     }
     case "closeWindow":
       return {
-        ...state,
+        ...rememberClosed(
+          state,
+          state.detached.find((item) => item.id === action.window)?.parts ?? [],
+        ),
         detached: state.detached.filter((item) => item.id !== action.window),
       };
   }

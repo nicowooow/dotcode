@@ -1,6 +1,5 @@
 import styles from "../../assets/css/workbench.module.css";
-import { useWorkbench } from "../../feature/workbench/workbench-context";
-import { CommandPalette } from "../ui/command-palette";
+import { useStyle } from "../../feature/style/style-context";
 import { EditorArea } from "./editor-area";
 import { StatusBar } from "./status-bar";
 import { ToolSlot } from "./tool-slot";
@@ -15,7 +14,7 @@ import { ToolStripe } from "./tool-stripe";
  *   ---------------- barra de estado ---------------
  */
 export function Workbench() {
-  const { paletteQuery } = useWorkbench();
+  const { settings } = useStyle();
 
   return (
     <main className={styles.workbench}>
@@ -31,10 +30,7 @@ export function Workbench() {
         </div>
         <ToolStripe side="right" />
       </div>
-      <StatusBar />
-      {paletteQuery !== null && (
-        <CommandPalette key={paletteQuery} initialQuery={paletteQuery} />
-      )}
+      {settings.statusBar && <StatusBar />}
     </main>
   );
 }

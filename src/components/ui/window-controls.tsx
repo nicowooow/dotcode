@@ -20,6 +20,8 @@ interface WindowControl {
 }
 
 interface WindowControlsProps {
+  /** Falso en un dialogo: no sale en la barra de tareas. */
+  canMinimize?: boolean;
   closeLabel?: string;
   /** Sustituye al cierre normal de la ventana. */
   onClose?: () => void;
@@ -45,6 +47,7 @@ const run = (action: () => Promise<void>) => () => {
  * max/min/cerrar, y Windows es min/max/cerrar).
  */
 export function WindowControls({
+  canMinimize = true,
   closeLabel = "close window",
   onClose,
 }: WindowControlsProps) {
@@ -103,7 +106,7 @@ export function WindowControls({
           : "")
       }
     >
-      {controls.map((control) => (
+      {controls.filter(({ kind }) => canMinimize || kind !== "minimize").map((control) => (
         <button
           key={control.kind}
           type="button"

@@ -6,7 +6,7 @@ import {
   getAllWindows,
   getCurrentWindow,
 } from "@tauri-apps/api/window";
-import { windowId } from "./native-window";
+import { mainWindowId, windowId } from "./native-window";
 
 export interface ScreenPoint {
   x: number;
@@ -92,7 +92,7 @@ export async function otherWindowAreas(): Promise<WindowArea[]> {
   if (!isTauri()) return [];
   const others = (await getAllWindows())
     .filter((item) => item.label !== windowId)
-    .sort((a, b) => Number(a.label === "main") - Number(b.label === "main"));
+    .sort((a, b) => Number(a.label === mainWindowId) - Number(b.label === mainWindowId));
   return Promise.all(
     others.map(async (item) => {
       const [{ x, y }, { width, height }] = await Promise.all([

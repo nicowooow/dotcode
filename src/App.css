@@ -63,6 +63,7 @@
 
   /* Sintaxis */
   --p-comment: #6a8882;
+  --p-operator: #8bef85;
   --p-class: #e77fd5;
   --p-function: #8bd9ff;
   --p-number: #ea7797;
@@ -123,6 +124,7 @@
 
   /* Sintaxis */
   --p-comment: #5f6872;
+  --p-operator: #2f6f2a;
   --p-class: #93307f;
   --p-function: #0a5ca8;
   --p-number: #b02a4c;
@@ -183,6 +185,7 @@
 
   /* Sintaxis */
   --p-comment: #919191;
+  --p-operator: #9fd89a;
   --p-class: #e08fd0;
   --p-function: #7cc7ff;
   --p-number: #f08ca4;
@@ -243,6 +246,7 @@
 
   /* Sintaxis */
   --p-comment: #a6abb1;
+  --p-operator: #b3cfae;
   --p-class: #d9b3d0;
   --p-function: #abcbe4;
   --p-number: #e3adb8;
@@ -303,6 +307,7 @@
 
   /* Sintaxis */
   --p-comment: #9a83d6;
+  --p-operator: #8dff6a;
   --p-class: #ff5ce1;
   --p-function: #4dd8ff;
   --p-number: #ff7aa8;
@@ -363,6 +368,7 @@
 
   /* Sintaxis */
   --p-comment: #d4d4d4;
+  --p-operator: #a6ffa0;
   --p-class: #ffa3ff;
   --p-function: #99e0ff;
   --p-number: #ffb3c6;
@@ -627,7 +633,25 @@
 html {
   background-color: var(--bg-color);
   color: var(--text-color);
+  /* Sin esto, WebView2 estira toda la interfaz al llegar al final de un scroll. */
+  overflow: hidden;
+  overscroll-behavior: none;
+}
 
+/* Imagen de fondo elegida en Ajustes: ver feature/style/background.ts.
+   Los paneles la dejan ver a través (--surface-opacity). */
+[data-background="on"] {
+  --surface-opacity: 72%;
+
+  & body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--background-image) var(--background-position) / var(--background-size) no-repeat;
+    opacity: var(--background-opacity);
+    pointer-events: none;
+  }
 }
 
 #root {
@@ -693,4 +717,42 @@ kbd {
     transform: scale(.9);
   }
 
+}
+
+/* Casillas: un interruptor en vez del cuadrado del navegador. */
+input[type="checkbox"] {
+    appearance: none;
+    flex: none;
+    display: grid;
+    align-items: center;
+    width: 30px;
+    height: 17px;
+    padding: 2px;
+    border: 1px solid var(--checkbox-border);
+    border-radius: 9px;
+    transition: background-color 120ms ease;
+}
+
+input[type="checkbox"]::before {
+    content: "";
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background-color: var(--checkbox-border);
+    transition: translate 120ms ease;
+}
+
+input[type="checkbox"]:checked {
+    border-color: var(--activityBar-foreground);
+    background-color: var(--activityBar-foreground);
+}
+
+input[type="checkbox"]:checked::before {
+    translate: 13px;
+    background-color: var(--editor-background);
+}
+
+input[type="checkbox"]:focus-visible {
+    outline: 1px solid var(--activityBar-foreground);
+    outline-offset: 2px;
 }

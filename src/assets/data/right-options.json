@@ -2,12 +2,25 @@
   {
     "label": "Archivo",
     "href": "#archivo",
-    "items": ["file.openFolder", "file.save", "-", "file.closeTab", "file.closeAll", "-", "file.settings"]
+    "items": ["project.new", "file.new", "file.openFolder", "project.technologies", "project.close", "-", "file.save", "file.saveAll", "-", "file.closeTab", "file.reopenTab", "file.closeAll", "-", "file.settings", "file.advancedSettings"]
   },
   {
     "label": "Editar",
     "href": "#editar",
-    "items": ["edit.undo", "edit.redo", "-", "view.search"]
+    "items": [
+      "edit.undo",
+      "edit.redo",
+      "-",
+      "edit.find",
+      "edit.replace",
+      "view.search",
+      "-",
+      "edit.comment",
+      "edit.indent",
+      "edit.deleteLine",
+      "-",
+      "edit.actions"
+    ]
   },
   {
     "label": "Ver",
@@ -16,13 +29,20 @@
       "view.explorer",
       "view.git",
       "view.outline",
+      "view.database",
       "view.problems",
+      "view.terminal",
+      "view.snippets",
       "-",
       "view.sideBar",
       "view.leftBar",
       "view.bottomPanel",
       "view.focusEditor",
-      "view.resetLayout"
+      "-",
+      "view.zoomIn",
+      "view.zoomOut",
+      "view.zoomReset",
+      "view.theme"
     ]
   },
   {
@@ -31,6 +51,7 @@
     "items": [
       "nav.searchEverywhere",
       "nav.goToFile",
+      "nav.goToLine",
       "nav.commands",
       "-",
       "nav.nextTab",
