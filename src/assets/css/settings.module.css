@@ -1,0 +1,182 @@
+/* Ventana de ajustes. */
+
+.dialog {
+    width: min(500px, calc(100vw - 32px));
+    max-height: calc(100dvh - 48px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid var(--editorWidget-border);
+    border-radius: 10px;
+    background-color: var(--editorWidget-background);
+    color: var(--foreground);
+    font-size: 13px;
+    user-select: none;
+    box-shadow: 0 16px 48px rgb(0 0 0 / 0.4);
+}
+
+/* Suave: detrás se tiene que ver cómo queda el tema elegido. */
+.dialog::backdrop {
+    background-color: rgb(0 0 0 / 0.2);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 16px 20px 20px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header h2 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.close {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+}
+
+.close:hover {
+    background-color: var(--toolbar-hoverBackground);
+}
+
+.section legend {
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.themes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px;
+}
+
+.theme {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* La marca visible es el borde de la muestra. */
+.theme input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sample {
+    display: flex;
+    height: 52px;
+    overflow: hidden;
+    border: 1px solid var(--sideBar-border);
+    border-radius: 7px;
+    background-color: var(--editor-background);
+    color: var(--editor-foreground);
+}
+
+.theme:hover .sample {
+    border-color: var(--activityBar-foreground);
+}
+
+.theme input:checked + .sample {
+    outline: 2px solid var(--activityBar-foreground);
+    outline-offset: 1px;
+}
+
+.theme input:checked ~ span:last-child {
+    font-weight: 600;
+}
+
+.theme input:focus-visible + .sample {
+    outline: 2px dashed var(--activityBar-foreground);
+    outline-offset: 2px;
+}
+
+.sampleBar {
+    flex: none;
+    width: 12px;
+    border-right: 4px solid var(--activityBar-foreground);
+    background-color: var(--activityBar-background);
+}
+
+.sample code {
+    margin: auto;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.sample b {
+    color: var(--syntax-keyword);
+    font-weight: 400;
+}
+
+.sample i {
+    color: var(--syntax-function);
+    font-style: normal;
+}
+
+.sample u {
+    color: var(--syntax-string);
+    text-decoration: none;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 32px;
+}
+
+.option input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--activityBar-foreground);
+}
+
+.stepper {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--input-border);
+    border-radius: 5px;
+    background-color: var(--input-background);
+}
+
+.stepper button {
+    width: 28px;
+    height: 26px;
+}
+
+.stepper button:enabled:hover {
+    background-color: var(--toolbar-hoverBackground);
+}
+
+.stepper button:disabled {
+    opacity: 0.4;
+}
+
+.stepper output {
+    min-width: 48px;
+    text-align: center;
+}
+
+.reset {
+    align-self: flex-start;
+    padding: 5px 12px;
+    border-radius: 5px;
+    background-color: var(--button-background);
+    color: var(--button-foreground);
+}
+
+.reset:hover {
+    background-color: var(--toolbar-hoverBackground);
+}

@@ -1,0 +1,79 @@
+/* Partes movibles: pestañas, arrastre, su menú y las ventanas separadas. */
+
+.tabs {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.dragLabel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 300;
+    padding: 4px 10px;
+    border: 1px solid var(--editorWidget-border);
+    border-radius: 6px;
+    background-color: var(--editorWidget-background);
+    color: var(--foreground);
+    font-size: 13px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* Pestaña que aún no se ha soltado. */
+.tabs [data-preview] {
+    outline: 1px solid var(--editorWidget-border);
+    outline-offset: -1px;
+}
+
+.partMenu {
+    position: fixed;
+    z-index: 250;
+    min-width: 220px;
+    color: var(--foreground);
+    font-size: 13px;
+}
+
+.detached {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--editor-background);
+    color: var(--foreground);
+    font-size: 13px;
+    user-select: none;
+}
+
+.detachedHeader {
+    flex: none;
+    height: 34px;
+    display: flex;
+    background-color: var(--titleBar-activeBackground);
+    border-bottom: 1px solid var(--titleBar-border);
+}
+
+/* Las pestañas ocupan solo lo suyo: el resto de la barra mueve la ventana. */
+.detachedHeader>.tabs {
+    flex: 0 1 auto;
+    padding-left: 4px;
+}
+
+.detachedBody {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.detachedTool {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 6px;
+}

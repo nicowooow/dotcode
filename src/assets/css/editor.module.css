@@ -1,0 +1,131 @@
+/* Zona del editor. Las pestañas están en parts.module.css. */
+
+.editor {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--editor-background);
+    border: 1px solid var(--editorGroup-border);
+    border-radius: 8px;
+}
+
+.breadcrumbs {
+    flex: none;
+    padding: 4px 14px;
+    color: var(--descriptionForeground);
+    font-size: 12px;
+}
+
+.codeScroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    outline: none;
+    user-select: text;
+}
+
+.code {
+    width: max-content;
+    min-width: 100%;
+    padding-bottom: 24px;
+    font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    font-size: var(--editor-fontSize, 13px);
+    line-height: 1.6;
+    tab-size: 2;
+}
+
+.line {
+    display: flex;
+    min-height: 1.6em;
+}
+
+.line code {
+    font: inherit;
+    white-space: pre;
+    padding-right: 24px;
+    color: var(--editor-foreground);
+}
+
+.line[data-active] {
+    background-color: var(--activityBar-background);
+}
+
+.lineNumber {
+    flex: none;
+    width: 4em;
+    padding-right: 1.4em;
+    text-align: right;
+    color: var(--editorLineNumber-foreground);
+    user-select: none;
+}
+
+.line[data-active] .lineNumber {
+    color: var(--editorLineNumber-activeForeground);
+}
+
+/* Ajustes: ver applySettings() en feature/style/settings.ts. */
+:global([data-line-numbers="off"]) .lineNumber {
+    width: 14px;
+    padding: 0;
+    visibility: hidden;
+}
+
+:global([data-word-wrap="on"]) .code {
+    width: 100%;
+}
+
+:global([data-word-wrap="on"]) .line code {
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Colores del código: los --syntax-* del tema. */
+.comment {
+    color: var(--syntax-comment);
+    font-style: italic;
+}
+
+.string {
+    color: var(--syntax-string);
+}
+
+.keyword {
+    color: var(--syntax-keyword);
+}
+
+.number {
+    color: var(--syntax-number);
+}
+
+.function {
+    color: var(--syntax-function);
+}
+
+.type {
+    color: var(--syntax-type);
+}
+
+.welcome {
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.welcome button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 6px 12px;
+    text-align: left;
+    border-radius: 6px;
+    cursor: default;
+}
+
+.welcome button:hover {
+    background-color: var(--list-hoverBackground);
+}

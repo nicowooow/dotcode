@@ -1,0 +1,247 @@
+/* Distribución del IDE: franjas, paneles, separadores y barra de estado.
+   Colores: variables --* de tu tema (App.css). */
+
+.workbench {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--activityBar-background);
+    color: var(--foreground);
+    font-size: 13px;
+    user-select: none;
+}
+
+.body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+}
+
+.center {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 4px 0;
+}
+
+.columns {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+}
+
+/* Hueco de un panel: anima su tamaño y el editor se adapta a la vez.
+   Cede antes que el editor en ventanas estrechas. */
+.slot {
+    flex: 0 1 0;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+    transition: flex-basis 160ms ease-out;
+}
+
+/* Al redimensionar a mano debe seguir al ratón sin retraso. */
+.slot:has([role="separator"]:active) {
+    transition: none;
+}
+
+.slot[data-side="right"] {
+    flex-direction: row-reverse;
+}
+
+.slot[data-side="bottom"] {
+    flex-direction: column-reverse;
+}
+
+/* El mínimo evita que el contenido se aplaste mientras el hueco se abre. */
+.slotPanel {
+    flex: 1;
+    min-width: 116px;
+    min-height: 0;
+}
+
+.slot[data-side="bottom"] .slotPanel {
+    min-height: 60px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slot {
+        transition: none;
+    }
+}
+
+.stripe {
+    flex: none;
+    width: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px 0;
+}
+
+/* La de los paneles laterales llena el hueco, para soltar iconos en ella. */
+.stripe>div:first-child {
+    flex: 1;
+}
+
+.stripe>div {
+    min-height: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.stripeButton {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    color: var(--activityBar-inactiveForeground);
+    cursor: default;
+}
+
+.stripeButton:hover {
+    background-color: var(--toolbar-hoverBackground);
+}
+
+.stripeButton[aria-pressed="true"] {
+    background-color: var(--activityBarBadge-background);
+    color: var(--activityBarBadge-foreground);
+}
+
+.settingsButton {
+    flex: none;
+    align-self: center;
+    margin-top: 4px;
+}
+
+/* Punto: el panel está abierto en otra ventana. */
+.stripeButton[data-detached] {
+    position: relative;
+}
+
+.stripeButton[data-detached]::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--activityBarBadge-background);
+}
+
+.toolWindow {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--sideBar-background);
+    border: 1px solid var(--sideBar-border);
+    border-radius: 8px;
+}
+
+/* Panel que aún no se ha soltado. */
+.toolWindow[data-preview] {
+    border-color: var(--editorWidget-border);
+}
+
+.toolHeader {
+    flex: none;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 6px 0 12px;
+    font-weight: 600;
+}
+
+.toolHeader h2 {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.toolBody {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 0 4px 6px;
+}
+
+.iconButton {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    cursor: default;
+}
+
+.iconButton:hover {
+    background-color: var(--toolbar-hoverBackground);
+}
+
+.handleColumn,
+.handleRow {
+    flex: none;
+    border-radius: 2px;
+    touch-action: none;
+    transition: background-color 120ms ease;
+}
+
+.handleColumn {
+    width: 4px;
+    cursor: col-resize;
+}
+
+.handleRow {
+    height: 4px;
+    cursor: row-resize;
+}
+
+.handleColumn:hover,
+.handleRow:hover,
+.handleColumn:active,
+.handleRow:active {
+    background-color: var(--activityBar-foreground);
+}
+
+.statusBar {
+    flex: none;
+    height: 24px;
+    display: flex;
+    align-items: stretch;
+    padding: 0 6px;
+    background-color: var(--statusBar-background);
+    color: var(--statusBar-foreground);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.statusBar button {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 8px;
+    cursor: default;
+}
+
+.statusBar button:hover {
+    background-color: rgb(0 0 0 / 0.12);
+}
+
+.statusFile {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 8px;
+}

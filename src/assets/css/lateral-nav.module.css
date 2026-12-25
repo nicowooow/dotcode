@@ -6,7 +6,7 @@
     height: 2rem;
     background-color: var(--titleBar-activeBackground);
     border-bottom: 1px solid var(--titleBar-border);
-    color: var(--foreground);
+    color: var(--titleBar-activeForeground);
     font-size: 13px;
     user-select: none;
 }
@@ -14,12 +14,15 @@
 .lateralNavItems {
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    /* flex-start + margin-left auto en .windowControls empuja a la
+       derecha solo en Windows/Linux; en macOS manda el order: -1. */
+    justify-content: flex-start;
     align-items: stretch;
     height: 100%;
 }
 
 .editorControls {
+    flex: none;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -41,7 +44,7 @@
     align-items: center;
     padding: 3px 8px;
     border-radius: 4px;
-    color: var(--foreground);
+    color: var(--titleBar-activeForeground);
     text-decoration: none;
     white-space: nowrap;
     cursor: default;
@@ -53,7 +56,7 @@
 .navLink:hover,
 .navLink[aria-expanded="true"] {
     background-color: var(--toolbar-hoverBackground);
-    color: var(--list-activeSelectionForeground);
+    color: var(--toolbar-hoverForeground);
 }
 
 .navLink:active {
@@ -70,6 +73,9 @@
     flex-direction: row;
     align-items: stretch;
     height: 100%;
+    /* Windows/Linux: pegado al borde derecho. En macOS lo anula
+       .windowControlsMac (definida mas abajo, misma especificidad). */
+    margin-left: auto;
 }
 
 /* Botones minimizar / maximizar / cerrar: alto completo, pegados al borde.
@@ -86,14 +92,14 @@
     border: 0;
     appearance: none;
     background: transparent;
-    color: var(--foreground);
+    color: var(--titleBar-activeForeground);
     cursor: default;
     transition: background-color 80ms ease, color 80ms ease;
 }
 
 .windowControlButton:hover {
     background-color: var(--toolbar-hoverBackground);
-    color: var(--list-activeSelectionForeground);
+    color: var(--toolbar-hoverForeground);
 }
 
 .windowControlButton:active {
@@ -109,4 +115,186 @@
 .windowControlClose:active {
     background-color: #e8112392;
     color: #ffffff;
+}
+
+/* Controles de ventana estilo macOS: semaforos a la izquierda.
+   Colores estandar de Apple (no vienen de tu tema). */
+.macWindowControls {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px 0 10px;
+    /* La barra lo mueve solo: primero del todo (izquierda) en macOS,
+       sin el margin-left auto de Windows. */
+    order: -1;
+    margin-left: 0;
+}
+
+.macControlButton {
+    width: 12px;
+    height: 12px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid;
+    appearance: none;
+    cursor: default;
+    transition: filter 80ms ease;
+}
+
+.macControlButton:active {
+    filter: brightness(0.85);
+}
+
+.macControlButton:focus-visible {
+    outline: 1px solid var(--editorWidget-border);
+    outline-offset: 2px;
+}
+
+.macClose {
+    background-color: #ff5f57;
+    border-color: #e0443e;
+}
+
+.macMinimize {
+    background-color: #febc2e;
+    border-color: #dea123;
+}
+
+.macMaximize {
+    background-color: #28c840;
+    border-color: #1aab29;
+}
+
+/* El glifo (×, –, +) solo aparece al pasar el raton por el grupo. */
+.macControlGlyph {
+    font-size: 10px;
+    line-height: 1;
+    color: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    transition: opacity 80ms ease;
+    pointer-events: none;
+}
+
+.macWindowControls:hover .macControlGlyph {
+    opacity: 1;
+}
+
+/* Orden visual macOS por CSS (el DOM es minimizar/maximizar/cerrar,
+   como en Windows): cerrar -> minimizar -> maximizar.
+   row-reverse no valdria: el inverso de macOS es max/min/cerrar. */
+.windowControlsMac .controlClose {
+    order: 1;
+}
+
+.windowControlsMac .controlMinimize {
+    order: 2;
+}
+
+.windowControlsMac .controlMaximize {
+    order: 3;
+}
+
+/* Menú y su desplegable. */
+.navItem {
+    position: relative;
+}
+
+.dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 270px;
+    padding: 4px;
+    background-color: var(--dropdown-background);
+    color: var(--dropdown-foreground);
+    border: 1px solid var(--dropdown-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+}
+
+.dropdownItem {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 4px 10px;
+    border-radius: 5px;
+    white-space: nowrap;
+    cursor: default;
+}
+
+.dropdownItem:enabled:hover,
+.dropdownItem:focus-visible {
+    background-color: var(--list-activeSelectionBackground);
+    color: var(--list-activeSelectionForeground);
+    outline: none;
+}
+
+.dropdownItem:disabled {
+    opacity: 0.45;
+}
+
+.dropdownSeparator {
+    height: 1px;
+    margin: 4px 6px;
+    background-color: var(--dropdown-border);
+}
+
+/* Buscador central: ocupa el hueco y cede sitio en ventanas estrechas.
+   Los márgenes dejan a los lados zona libre para arrastrar la ventana. */
+.commandCenter {
+    flex: 0 1 320px;
+    min-width: 32px;
+    align-self: center;
+    height: 22px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 8px;
+    overflow: hidden;
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    background-color: var(--input-background);
+    color: var(--descriptionForeground);
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: default;
+}
+
+.commandCenter:hover {
+    background-color: var(--toolbar-hoverBackground);
+}
+
+@media (max-width: 1000px) {
+    .commandCenter {
+        flex-basis: 140px;
+    }
+}
+
+.runTools {
+    flex: none;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+}
+
+.runButton {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 24px;
+    border-radius: 5px;
+    color: var(--charts-green);
+    cursor: default;
+}
+
+.runButton:disabled {
+    opacity: 0.5;
 }

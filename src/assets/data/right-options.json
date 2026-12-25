@@ -1,17 +1,40 @@
 [
   {
-    "label": "Option 1",
-    "href": "/option1",
-    "title": "Option 1 Title"
+    "label": "Archivo",
+    "href": "#archivo",
+    "items": ["file.openFolder", "file.save", "-", "file.closeTab", "file.closeAll", "-", "file.settings"]
   },
   {
-    "label": "Option 2",
-    "href": "/option2",
-    "title": "Option 2 Title"
+    "label": "Editar",
+    "href": "#editar",
+    "items": ["edit.undo", "edit.redo", "-", "view.search"]
   },
   {
-    "label": "Option 3",
-    "href": "/option3",
-    "title": "Option 3 Title"
+    "label": "Ver",
+    "href": "#ver",
+    "items": [
+      "view.explorer",
+      "view.git",
+      "view.outline",
+      "view.problems",
+      "-",
+      "view.sideBar",
+      "view.leftBar",
+      "view.bottomPanel",
+      "view.focusEditor",
+      "view.resetLayout"
+    ]
+  },
+  {
+    "label": "Navegar",
+    "href": "#navegar",
+    "items": [
+      "nav.searchEverywhere",
+      "nav.goToFile",
+      "nav.commands",
+      "-",
+      "nav.nextTab",
+      "nav.previousTab"
+    ]
   }
 ]

@@ -1,0 +1,161 @@
+/* Contenido de las ventanas de herramientas. */
+
+.row {
+    width: 100%;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px;
+    border-radius: 5px;
+    text-align: left;
+    white-space: nowrap;
+    cursor: default;
+}
+
+.row:hover,
+.stackedRow:hover,
+.docsCommand:enabled:hover {
+    background-color: var(--list-hoverBackground);
+}
+
+.row[aria-current] {
+    background-color: var(--list-activeSelectionBackground);
+    color: var(--list-activeSelectionForeground);
+}
+
+.row[data-status="M"] .rowTitle,
+.row[data-status="M"] .badge {
+    color: var(--gitDecoration-modifiedResourceForeground);
+}
+
+.row[data-status="U"] .rowTitle,
+.row[data-status="U"] .badge {
+    color: var(--charts-green);
+}
+
+.rowTitle {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.badge {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.padded {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 2px 4px;
+}
+
+.input {
+    width: 100%;
+    padding: 5px 8px;
+    border: 1px solid var(--input-border);
+    border-radius: 5px;
+    background-color: var(--input-background);
+    color: var(--foreground);
+    outline: none;
+    resize: vertical;
+}
+
+.input::placeholder {
+    color: var(--input-placeholderForeground);
+}
+
+.input:focus {
+    border-color: var(--editorWidget-border);
+}
+
+.primaryButton {
+    padding: 5px 10px;
+    border-radius: 5px;
+    background-color: var(--button-background);
+    color: var(--button-foreground);
+    cursor: default;
+}
+
+.primaryButton:disabled {
+    opacity: 0.6;
+}
+
+.note,
+.emptyNote {
+    color: var(--descriptionForeground);
+    font-size: 12px;
+}
+
+.emptyNote {
+    padding: 4px 8px;
+}
+
+.stackedRow {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 8px;
+    border-radius: 5px;
+    text-align: left;
+    cursor: default;
+}
+
+.stackedRow>* {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.docsCategory {
+    padding: 8px 8px 4px;
+    color: var(--activityBar-foreground);
+    font-weight: 600;
+}
+
+.docsCommand {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 5px;
+    text-align: left;
+    cursor: default;
+}
+
+.docsCommand:disabled .docsTitle {
+    opacity: 0.6;
+}
+
+.docsTitle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.error {
+    color: var(--errorForeground);
+}
+
+.warning {
+    color: var(--charts-yellow);
+}
+
+.terminal {
+    padding: 2px 8px;
+    font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    line-height: 1.7;
+}
+
+.prompt {
+    color: var(--terminal-ansiGreen);
+}
+
+.terminalCursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    vertical-align: text-bottom;
+    background-color: var(--terminalCursor-foreground);
+}
