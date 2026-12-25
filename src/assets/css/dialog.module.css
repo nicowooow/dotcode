@@ -1,0 +1,139 @@
+/* Diálogos: proyecto nuevo, tecnologías y perfiles. */
+
+.dialog {
+    width: min(620px, calc(100vw - 32px));
+    max-height: calc(100dvh - 48px);
+    margin: auto;
+    overflow: hidden auto;
+    padding: 18px 20px;
+    border: 1px solid var(--editorWidget-border);
+    border-radius: 10px;
+    background-color: var(--editorWidget-background);
+    color: var(--foreground);
+    font-size: 13px;
+    box-shadow: 0 16px 48px rgb(0 0 0 / 0.5);
+}
+
+.dialog::backdrop {
+    background-color: rgb(0 0 0 / 0.4);
+}
+
+.dialog h2 {
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form>label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.location {
+    display: flex;
+    gap: 6px;
+}
+
+.location button {
+    flex: none;
+}
+
+.scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.technologies {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 6px;
+    min-width: 0;
+}
+
+.technologies legend {
+    margin-bottom: 6px;
+    color: var(--activityBar-foreground);
+    font-weight: 600;
+}
+
+/* La tarjeta entera hace de casilla: el input no se ve, pero sigue ahí para
+   el teclado y los lectores de pantalla. */
+.technologies input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.technologies label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 9px;
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+}
+
+.technologies label:hover {
+    background-color: var(--list-hoverBackground);
+}
+
+.technologies label:has(:checked) {
+    border-color: var(--activityBar-foreground);
+    background-color: var(--list-activeSelectionBackground);
+    color: var(--list-activeSelectionForeground);
+}
+
+.technologies label:has(:focus-visible) {
+    outline: 1px solid var(--activityBar-foreground);
+    outline-offset: 2px;
+}
+
+.dialog [type="radio"] {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    accent-color: var(--activityBar-foreground);
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.secondary {
+    flex: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.secondary:hover {
+    background-color: var(--toolbar-hoverBackground);
+    color: var(--toolbar-hoverForeground);
+}
+
+.profiles {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 12px 0;
+}
+
+.profiles li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dialog>.actions {
+    margin-top: 14px;
+}
