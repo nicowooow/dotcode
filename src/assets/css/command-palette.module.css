@@ -55,6 +55,8 @@
 
 .option kbd {
     margin-left: auto;
+    background: none;
+    opacity: 0.8;
 }
 
 .detail {

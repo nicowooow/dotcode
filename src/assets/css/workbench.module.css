@@ -23,7 +23,7 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
-    padding: 4px 0;
+    padding: 6px 0;
 }
 
 .columns {
@@ -75,11 +75,11 @@
 
 .stripe {
     flex: none;
-    width: 40px;
+    width: 44px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 4px 0;
+    padding: 6px 0;
 }
 
 /* La de los paneles laterales llena el hueco, para soltar iconos en ella. */
@@ -96,6 +96,7 @@
 }
 
 .stripeButton {
+    position: relative;
     display: grid;
     place-items: center;
     width: 32px;
@@ -103,6 +104,7 @@
     border-radius: 6px;
     color: var(--activityBar-inactiveForeground);
     cursor: default;
+    transition: background-color 100ms ease, color 100ms ease;
 }
 
 .stripeButton:hover {
@@ -110,8 +112,25 @@
 }
 
 .stripeButton[aria-pressed="true"] {
+    background-color: color-mix(in srgb, var(--activityBarBadge-background) 18%, transparent);
+    color: var(--foreground);
+}
+
+/* Marca del panel abierto, pegada al borde de la ventana. */
+.stripeButton[aria-pressed="true"]::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    width: 3px;
+    height: 16px;
+    border-radius: 0 3px 3px 0;
     background-color: var(--activityBarBadge-background);
-    color: var(--activityBarBadge-foreground);
+}
+
+.center~.stripe .stripeButton::before {
+    left: auto;
+    right: -6px;
+    border-radius: 3px 0 0 3px;
 }
 
 .settingsButton {
@@ -121,10 +140,6 @@
 }
 
 /* Punto: el panel está abierto en otra ventana. */
-.stripeButton[data-detached] {
-    position: relative;
-}
-
 .stripeButton[data-detached]::after {
     content: "";
     position: absolute;
@@ -153,11 +168,12 @@
 
 .toolHeader {
     flex: none;
-    height: 34px;
+    height: 36px;
     display: flex;
     align-items: center;
     gap: 2px;
-    padding: 0 6px 0 12px;
+    padding: 0 6px 0 14px;
+    font-size: 12px;
     font-weight: 600;
 }
 
@@ -173,7 +189,7 @@
     flex: 1;
     min-height: 0;
     overflow: auto;
-    padding: 0 4px 6px;
+    padding: 0 6px 6px;
 }
 
 .iconButton {
@@ -181,29 +197,36 @@
     place-items: center;
     width: 24px;
     height: 24px;
-    border-radius: 4px;
+    border-radius: 5px;
+    opacity: 0.6;
     cursor: default;
 }
 
-.iconButton:hover {
+.iconButton:hover,
+.iconButton:focus-visible {
     background-color: var(--toolbar-hoverBackground);
+    opacity: 1;
 }
 
 .handleColumn,
 .handleRow {
     flex: none;
-    border-radius: 2px;
+    border-radius: 3px;
+    /* La zona que se agarra es más ancha que la raya que se ve. */
+    background-clip: content-box;
     touch-action: none;
     transition: background-color 120ms ease;
 }
 
 .handleColumn {
-    width: 4px;
+    width: 6px;
+    padding: 0 2px;
     cursor: col-resize;
 }
 
 .handleRow {
-    height: 4px;
+    height: 6px;
+    padding: 2px 0;
     cursor: row-resize;
 }
 

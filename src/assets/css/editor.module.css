@@ -13,7 +13,7 @@
 
 .breadcrumbs {
     flex: none;
-    padding: 4px 14px;
+    padding: 8px 16px 6px;
     color: var(--descriptionForeground);
     font-size: 12px;
 }

@@ -636,12 +636,6 @@ html {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: .2rem;
-
-  &>* {
-    border: 1px solid var(--border-color);
-  }
-
 }
 
 /* Atajos de teclado en menus, paleta y documentacion. */

@@ -52,14 +52,16 @@ export function WindowHeader({
         setActiveMenu(null);
       }
     };
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setActiveMenu(null);
+    // Tambien con un atajo: lo que abra no debe quedar bajo el menu.
+    const closeOnKey = (event: KeyboardEvent) => {
+      const isShortcut = event.ctrlKey || event.altKey || event.metaKey;
+      if (event.key === "Escape" || isShortcut) setActiveMenu(null);
     };
     document.addEventListener("mousedown", closeOnOutsideClick);
-    document.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("keydown", closeOnKey);
     return () => {
       document.removeEventListener("mousedown", closeOnOutsideClick);
-      document.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("keydown", closeOnKey);
     };
   }, [activeMenu]);
 

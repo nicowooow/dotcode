@@ -4,7 +4,9 @@
     flex: 1;
     min-width: 0;
     display: flex;
-    align-items: stretch;
+    align-items: center;
+    /* Todo el alto de la barra admite pestañas soltadas. */
+    align-self: stretch;
     gap: 2px;
     overflow-x: auto;
     scrollbar-width: none;
@@ -52,7 +54,7 @@
 
 .detachedHeader {
     flex: none;
-    height: 34px;
+    height: 36px;
     display: flex;
     background-color: var(--titleBar-activeBackground);
     border-bottom: 1px solid var(--titleBar-border);
