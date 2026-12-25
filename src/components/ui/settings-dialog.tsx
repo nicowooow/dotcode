@@ -8,6 +8,7 @@ import {
 } from "../../feature/style/settings";
 import { useStyle } from "../../feature/style/style-context";
 import UseSvg from "../ux/use-svg";
+import { ThemeImporter } from "./theme-importer";
 
 type ToggleKey = "lineNumbers" | "wordWrap" | "animations";
 
@@ -18,7 +19,7 @@ const EDITOR_TOGGLES: [key: ToggleKey, label: string][] = [
 
 /** Ajustes básicos. Cada cambio se aplica y se guarda al momento. */
 export function SettingsDialog({ onClose }: { onClose: () => void }) {
-  const { settings, updateSettings, resetSettings } = useStyle();
+  const { settings, updateSettings, resetSettings, customThemes, removeTheme } = useStyle();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   // showModal da el foco atrapado, el cierre con Escape y el fondo.
@@ -72,7 +73,7 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
         <fieldset className={styles.section}>
           <legend>Tema</legend>
           <div className={styles.themes}>
-            {themes.map((theme) => (
+            {[...themes, ...customThemes].map((theme) => (
               <label key={theme.id} className={styles.theme}>
                 <input
                   type="radio"
@@ -92,6 +93,16 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
               </label>
             ))}
           </div>
+          {customThemes.some((theme) => theme.id === settings.theme) && (
+            <button
+              type="button"
+              className={styles.remove}
+              onClick={() => removeTheme(settings.theme)}
+            >
+              Quitar este tema importado
+            </button>
+          )}
+          <ThemeImporter />
         </fieldset>
 
         <fieldset className={styles.section}>

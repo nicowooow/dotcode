@@ -1,5 +1,7 @@
+import { loadCustomThemes } from "./custom-themes";
+
 /**
- * Temas disponibles. Los colores de cada uno están en App.css, en su bloque
+ * Temas propios. Los colores de cada uno están en App.css, en su bloque
  * [data-theme="id"]; para añadir otro, crea el bloque y su línea aquí.
  */
 export const themes = [
@@ -11,11 +13,10 @@ export const themes = [
   { id: "contraste", label: "Contraste" },
 ] as const;
 
-export type ThemeId = (typeof themes)[number]["id"];
-
 /** Preferencias del usuario. */
 export interface ISettings {
-  theme: ThemeId;
+  /** Id de un tema propio o de uno importado. */
+  theme: string;
   /** Tamaño de letra del código, en px. */
   fontSize: number;
   lineNumbers: boolean;
@@ -44,7 +45,8 @@ export function loadSettings(): ISettings {
     /* guardado ilegible: se usan los de por defecto */
   }
   const settings = { ...defaultSettings, ...saved };
-  if (!themes.some((theme) => theme.id === settings.theme)) {
+  const available = [...themes, ...loadCustomThemes()];
+  if (!available.some((theme) => theme.id === settings.theme)) {
     settings.theme = defaultSettings.theme;
   }
   settings.fontSize = clampFontSize(settings.fontSize);
