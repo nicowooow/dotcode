@@ -1,0 +1,314 @@
+/* Búsqueda en el archivo (ui/utils/search-panel.ts) y en el proyecto
+   (views/search-view.tsx). */
+
+.panel {
+    position: relative;
+    display: grid;
+    /* Todo en una fila: buscar, sus acciones, reemplazar y las suyas. */
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 6px;
+    padding: 5px 36px 5px 10px;
+    /* Un tono por encima del código, para que se lea como una barra. */
+    background-color: color-mix(in srgb, var(--foreground) 10%, var(--editorWidget-background));
+    box-shadow: 0 3px 8px var(--widget-shadow);
+    font-family: var(--default-font-family, inherit);
+    font-size: 13px;
+}
+
+/* Campo con lo suyo dentro: icono, texto y opciones. */
+.field {
+    min-width: 0;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    padding: 0 2px 0 7px;
+    border: 1px solid color-mix(in srgb, var(--foreground) 22%, var(--input-border));
+    border-radius: 5px;
+    background-color: var(--editor-background);
+}
+
+.field:hover {
+    border-color: color-mix(in srgb, var(--foreground) 38%, var(--input-border));
+}
+
+.field:focus-within {
+    border-color: var(--editorWidget-border);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--editorWidget-border) 45%, transparent);
+}
+
+.field[data-invalid] {
+    border-color: var(--errorForeground);
+}
+
+.field>svg {
+    flex: none;
+    width: 13px;
+    height: 13px;
+    margin-right: 5px;
+    color: var(--descriptionForeground);
+}
+
+.field input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    color: var(--foreground);
+    font-size: 13px;
+    outline: none;
+}
+
+.field input::placeholder {
+    color: var(--input-placeholderForeground);
+}
+
+.toggle {
+    flex: none;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 3px;
+    border-radius: 4px;
+    color: var(--descriptionForeground);
+    font-size: 12px;
+    cursor: default;
+}
+
+.toggle:hover {
+    background-color: var(--toolbar-hoverBackground);
+    color: var(--toolbar-hoverForeground);
+}
+
+.toggle[aria-pressed="true"] {
+    background-color: color-mix(in srgb, var(--editorWidget-border) 38%, transparent);
+    box-shadow: inset 0 0 0 1px var(--editorWidget-border);
+    color: var(--foreground);
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+}
+
+.count {
+    min-width: 84px;
+    color: var(--foreground);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.count[data-empty] {
+    color: var(--errorForeground);
+}
+
+.iconButton {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    color: var(--foreground);
+    cursor: default;
+}
+
+.iconButton:enabled:hover {
+    background-color: var(--toolbar-hoverBackground);
+    color: var(--toolbar-hoverForeground);
+}
+
+.panel button:disabled {
+    opacity: 0.45;
+}
+
+.panel button:focus-visible {
+    outline: 1px solid var(--editorWidget-border);
+    outline-offset: -1px;
+}
+
+.close {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+}
+
+/* Editor estrecho: reemplazar baja a su propia fila. */
+@container (max-width: 640px) {
+    .panel {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+}
+
+.view {
+    gap: 2px;
+}
+
+/* Campos del panel Buscar: uno por fila o, si es ancho, de dos en dos. */
+.fieldsBox {
+    container-type: inline-size;
+}
+
+.fields {
+    display: grid;
+    gap: 4px;
+}
+
+@container (min-width: 420px) {
+    .fields {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .fields>:first-child:nth-last-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Resultados en el proyecto, agrupados por archivo. */
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding-left: 2px;
+}
+
+.toolbar>span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--foreground);
+    font-size: 12px;
+}
+
+.toolbar>[data-empty] {
+    color: var(--errorForeground);
+}
+
+.toolbar>button,
+.field>button:global(.btn-svg),
+.row>button:last-child:not(:first-child) {
+    display: grid;
+    place-items: center;
+}
+
+.toolbar>button:disabled,
+.field>button:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+}
+
+/* Cabecera de cada archivo. */
+.row:has(>.file) {
+    margin-top: 2px;
+    background-color: color-mix(in srgb, var(--foreground) 7%, transparent);
+}
+
+.row:hover,
+.row:has(>.file):hover {
+    background-color: var(--list-hoverBackground);
+}
+
+/* Reemplazar uno: solo al pasar por su fila o llegar con el teclado. */
+.row>button:last-child:not(:first-child) {
+    position: absolute;
+    right: 2px;
+    background-color: var(--toolbar-hoverBackground);
+    opacity: 0;
+}
+
+.row:hover>button:last-child,
+.row>button:last-child:focus-visible {
+    opacity: 1;
+}
+
+.file {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 4px 0 2px;
+    text-align: left;
+    white-space: nowrap;
+    cursor: default;
+}
+
+.file>svg {
+    color: var(--descriptionForeground);
+    transition: rotate 120ms ease;
+}
+
+.file[aria-expanded="true"]>svg {
+    rotate: 90deg;
+}
+
+.file>span:not(.badge) {
+    font-weight: 600;
+}
+
+.file small {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--descriptionForeground);
+    font-size: 12px;
+}
+
+.badge {
+    padding: 0 6px;
+    border-radius: 8px;
+    background-color: color-mix(in srgb, var(--editorWidget-border) 38%, transparent);
+    color: var(--foreground);
+    font-size: 11px;
+}
+
+.match {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 22px;
+    padding: 0 6px 0 18px;
+    text-align: left;
+    white-space: nowrap;
+    cursor: default;
+}
+
+.match>span {
+    min-width: 2ch;
+    text-align: right;
+    color: var(--editorLineNumber-foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+.match code {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.match mark {
+    border-radius: 2px;
+    background-color: var(--editor-findMatchHighlightBackground);
+    color: inherit;
+}
+
+.match mark[data-replaced] {
+    background-color: color-mix(in srgb, var(--errorForeground) 22%, transparent);
+    text-decoration: line-through;
+}
+
+.match ins {
+    border-radius: 2px;
+    background-color: color-mix(in srgb, var(--charts-green) 22%, transparent);
+    text-decoration: none;
+}

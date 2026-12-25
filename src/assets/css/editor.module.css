@@ -18,94 +18,129 @@
     font-size: 12px;
 }
 
-.codeScroll {
+.message {
+    padding: 14px;
+    color: var(--descriptionForeground);
+}
+
+/* Editor CodeMirror: ver ui/utils/editor-setup.ts. */
+.code {
     flex: 1;
     min-height: 0;
-    overflow: auto;
-    outline: none;
     user-select: text;
 }
 
-.code {
-    width: max-content;
-    min-width: 100%;
-    padding-bottom: 24px;
-    font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
-    font-size: var(--editor-fontSize, 13px);
-    line-height: 1.6;
-    tab-size: 2;
-}
-
-.line {
-    display: flex;
-    min-height: 1.6em;
-}
-
-.line code {
-    font: inherit;
-    white-space: pre;
-    padding-right: 24px;
+.code :global(.cm-editor) {
+    height: 100%;
     color: var(--editor-foreground);
+    font-size: var(--editor-fontSize, 13px);
 }
 
-.line[data-active] {
-    background-color: var(--activityBar-background);
+.code :global(.cm-editor.cm-focused) {
+    outline: none;
 }
 
-.lineNumber {
-    flex: none;
-    width: 4em;
-    padding-right: 1.4em;
-    text-align: right;
+.code :global(.cm-scroller) {
+    font-family: var(--editor-fontFamily, "JetBrains Mono", "Cascadia Code", Consolas, monospace);
+    font-variant-ligatures: var(--editor-fontLigatures, none);
+    line-height: var(--editor-lineHeight, 1.6);
+}
+
+.code :global(.cm-content) {
+    caret-color: var(--editorCursor-foreground);
+}
+
+.code :global(.cm-editor .cm-cursor) {
+    border-left: 2px solid var(--editorCursor-foreground);
+}
+
+.code :global(.cm-editor .cm-gutters) {
+    border: 0;
+    background: transparent;
     color: var(--editorLineNumber-foreground);
-    user-select: none;
 }
 
-.line[data-active] .lineNumber {
+.code :global(.cm-editor .cm-lineNumbers .cm-gutterElement) {
+    min-width: 3.2em;
+}
+
+.code :global(.cm-editor .cm-activeLine),
+.code :global(.cm-editor .cm-activeLineGutter) {
+    background-color: var(--editor-lineHighlightBackground);
+}
+
+/* Guías de la sangría (ui/utils/indent-guides.ts), tenues a propósito.
+   Los 6px son el margen izquierdo que CodeMirror da a cada línea. */
+.code :global(.cm-editor .cm-indentGuides) {
+    background-image: repeating-linear-gradient(to right,
+            color-mix(in srgb, var(--foreground) 13%, transparent) 0 1px,
+            transparent 1px var(--guide-step));
+    background-position: 6px 0;
+    background-size: var(--guides) 100%;
+    background-repeat: no-repeat;
+}
+
+.code :global(.cm-editor .cm-activeLineGutter) {
     color: var(--editorLineNumber-activeForeground);
 }
 
-/* Ajustes: ver applySettings() en feature/style/settings.ts. */
-:global([data-line-numbers="off"]) .lineNumber {
-    width: 14px;
-    padding: 0;
-    visibility: hidden;
+.code :global(.cm-editor .cm-selectionLayer .cm-selectionBackground) {
+    background: var(--editor-selectionBackground) !important;
 }
 
-:global([data-word-wrap="on"]) .code {
-    width: 100%;
+.code :global(.cm-editor .cm-selectionMatch) {
+    background-color: var(--editor-selectionHighlightBackground);
 }
 
-:global([data-word-wrap="on"]) .line code {
-    min-width: 0;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+.code :global(.cm-editor .cm-searchMatch) {
+    background-color: var(--editor-findMatchHighlightBackground);
 }
 
-/* Colores del código: los --syntax-* del tema. */
-.comment {
-    color: var(--syntax-comment);
-    font-style: italic;
+.code :global(.cm-editor .cm-searchMatch-selected) {
+    outline: 1px solid var(--editor-findMatchBorder);
 }
 
-.string {
-    color: var(--syntax-string);
+.code :global(.cm-editor.cm-focused .cm-matchingBracket) {
+    background: transparent;
+    outline: 1px solid var(--editorBracketMatch-border);
 }
 
-.keyword {
-    color: var(--syntax-keyword);
+.code :global(.cm-editor .cm-foldPlaceholder) {
+    border: 0;
+    background-color: var(--toolbar-hoverBackground);
+    color: var(--toolbar-hoverForeground);
 }
 
-.number {
-    color: var(--syntax-number);
+.code :global(.cm-editor .cm-panels),
+.code :global(.cm-editor .cm-tooltip) {
+    border-color: var(--editorWidget-border);
+    background-color: var(--editorWidget-background);
+    color: var(--foreground);
 }
 
-.function {
-    color: var(--syntax-function);
+/* Panel de buscar: ver search.module.css. */
+.code :global(.cm-editor .cm-panels) {
+    container-type: inline-size;
+    /* CodeMirror pone 300 y taparía los menús de la cabecera. */
+    z-index: 1;
+    border-color: var(--input-border);
 }
 
-.type {
-    color: var(--syntax-type);
+.code :global(.cm-editor .cm-tooltip-autocomplete > ul > li[aria-selected]) {
+    background-color: var(--list-activeSelectionBackground);
+    color: var(--list-activeSelectionForeground);
+}
+
+.code :global(.cm-editor .cm-panel .cm-textfield) {
+    border: 1px solid var(--input-border);
+    background-color: var(--input-background);
+}
+
+.code :global(.cm-editor .cm-panel .cm-button) {
+    border: 0;
+    border-radius: 4px;
+    background: var(--button-background);
+    color: var(--button-foreground);
 }
 
 .welcome {
@@ -128,4 +163,9 @@
 
 .welcome button:hover {
     background-color: var(--list-hoverBackground);
+}
+
+/* Con imagen de fondo ya la atenúa .workbench. */
+:global([data-background="on"]) .editor {
+    background-color: transparent;
 }

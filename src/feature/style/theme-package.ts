@@ -5,7 +5,7 @@ export type ThemeFiles = Map<string, () => Promise<string>>;
 export class IncompleteThemeError extends Error {}
 
 /** Lo único que puede hacer falta de un paquete. */
-const USEFUL = /\.(json|jsonc|txt|xml|icls|jar)$/i;
+const USEFUL = /\.(json|jsonc|code-snippets|txt|xml|icls|jar)$/i;
 const PACKAGE = /\.(vsix|jar|zip)$/i;
 
 /** Junta los archivos elegidos, abriendo los paquetes .vsix, .jar y .zip. */

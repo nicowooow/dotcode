@@ -1,12 +1,15 @@
+import { normalizeColor } from "./color";
+import type { ITokenRule } from "./textmate";
 import type { IThemeSource, SyntaxKey } from "./theme-import";
 import { IncompleteThemeError, type ThemeFiles } from "./theme-package";
 
-/** Recorta tras el primer objeto: a veces el tema viene pegado varias veces. */
-function firstObject(json: string): string {
+/** Recorta tras el primer valor: a veces el tema viene pegado varias veces. */
+function firstValue(json: string): string {
   let depth = 0;
-  for (const match of json.matchAll(/"(?:\\.|[^"\\])*"|[{}]/g)) {
-    if (match[0] === "{") depth++;
-    if (match[0] === "}" && --depth === 0) return json.slice(0, match.index + 1);
+  for (const match of json.matchAll(/"(?:\\.|[^"\\])*"|[{}[\]]/g)) {
+    if (match[0] === "{" || match[0] === "[") depth++;
+    if ((match[0] === "}" || match[0] === "]") && --depth === 0)
+      return json.slice(0, match.index + 1);
   }
   return json;
 }
@@ -19,19 +22,31 @@ export function parseJsonc(text: string): unknown {
     .replace(/^\uFEFF/, "")
     .replace(new RegExp(String.raw`${string}|\/\/.*|\/\*[\s\S]*?\*\/`, "g"), "$1")
     .replace(new RegExp(String.raw`${string}|,(?=\s*[}\]])`, "g"), "$1");
-  return JSON.parse(firstObject(json));
+  return JSON.parse(firstValue(json));
 }
 
-interface ITokenRule {
-  scope?: string | string[];
-  settings?: { foreground?: string };
+/** Regla tal como viene en el archivo, sin comprobar. */
+type RawRule = Partial<ITokenRule>;
+
+/** Deja las reglas con ámbito y con un color o un estilo válidos. */
+function cleanRules(rules: RawRule[]): ITokenRule[] {
+  return rules.flatMap(({ scope, settings }) => {
+    const foreground = normalizeColor(settings?.foreground);
+    const fontStyle = settings?.fontStyle;
+    if (!scope?.length || (!foreground && typeof fontStyle !== "string")) return [];
+    return {
+      scope,
+      settings: { ...(foreground && { foreground }), ...(fontStyle !== undefined && { fontStyle }) },
+    };
+  });
 }
+
 interface IVscodeTheme {
   name?: string;
   type?: string;
   include?: string;
   colors?: Record<string, string | null>;
-  tokenColors?: ITokenRule[] | string;
+  tokenColors?: RawRule[] | string;
 }
 
 /** Ámbitos TextMate de cada color del editor, por orden de preferencia. */
@@ -45,7 +60,7 @@ const SCOPES: Record<SyntaxKey, string[]> = {
 };
 
 /** Color de un ámbito: gana el selector más concreto y, a igualdad, el último. */
-function colorOf(scope: string, rules: ITokenRule[]): string | undefined {
+function colorOf(scope: string, rules: RawRule[]): string | undefined {
   let found: string | undefined;
   let length = 0;
   for (const { scope: selectors = [], settings } of rules) {
@@ -72,7 +87,7 @@ async function readTheme(
 ) {
   const theme = parseJsonc(await files.get(path)!()) as IVscodeTheme;
   let colors: Record<string, string | null> = {};
-  let rules: ITokenRule[] = [];
+  let rules: RawRule[] = [];
   if (theme.include) {
     const name = theme.include.split("/").pop()!;
     const folder = path.slice(0, path.lastIndexOf("/") + 1);
@@ -119,6 +134,7 @@ export async function vscodeSource(
       ...(Object.fromEntries(defined) as Record<string, string>),
     },
     syntax,
+    tokens: cleanRules(rules),
     isLight: /light/i.test(type ?? ""),
   };
 }

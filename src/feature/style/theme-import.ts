@@ -1,5 +1,6 @@
 import { normalizeColor, opaque, readable, luminance } from "./color";
 import { intellijSource, schemeSource } from "./theme-intellij";
+import type { ITokenRule } from "./textmate";
 import { IncompleteThemeError, type ThemeFiles } from "./theme-package";
 import { parseJsonc, vscodeSource } from "./theme-vscode";
 
@@ -10,6 +11,8 @@ export interface ICustomTheme {
   isLight: boolean;
   /** Nombre de la variable, sin "--", y su color. */
   vars: Record<string, string>;
+  /** Reglas de color del código, si es un tema de VSCode. */
+  tokens?: ITokenRule[];
 }
 
 /** Colores del código que sabe pintar el editor (variables --syntax-*). */
@@ -26,6 +29,7 @@ export interface IThemeSource {
   label?: string;
   colors: Record<string, string>;
   syntax: Partial<Record<SyntaxKey, string>>;
+  tokens?: ITokenRule[];
   /** Lo que dice el tema; solo cuenta si no trae el fondo del editor. */
   isLight?: boolean;
 }
@@ -239,5 +243,6 @@ export function buildTheme(
     vars[`p-${name}`] = color;
     vars[`syntax-${key}`] = color;
   }
-  return { id: `custom-${crypto.randomUUID()}`, label, isLight, vars };
+  const tokens = source.tokens?.length ? { tokens: source.tokens } : undefined;
+  return { id: `custom-${crypto.randomUUID()}`, label, isLight, vars, ...tokens };
 }
