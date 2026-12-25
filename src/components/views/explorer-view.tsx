@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import styles from "../../assets/css/views.module.css";
 import { useWorkbench } from "../../feature/workbench/workbench-context";
 import type { IWorkspaceFile } from "../layout/interfaces/workbench";
@@ -54,14 +54,17 @@ export function ExplorerView() {
     nodes.map((node) => {
       const isOpen = !node.file && !collapsed.has(node.path);
       return (
-        <li key={node.path}>
+        <li
+          key={node.path}
+          className={styles.treeNode}
+          style={{ "--depth": depth } as CSSProperties}
+        >
           <button
             type="button"
             aria-expanded={node.file ? undefined : isOpen}
             aria-current={(node.file && node.path === activeFile?.path) || undefined}
             data-status={node.file?.status}
             className={styles.row}
-            style={{ paddingLeft: 8 + depth * 14 }}
             onClick={() => (node.file ? openFile(node.path) : toggleFolder(node.path))}
           >
             {node.file ? (

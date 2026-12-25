@@ -13,6 +13,44 @@
     cursor: default;
 }
 
+/* Árbol del proyecto, con guías como las del comando tree (├ y └). */
+.treeNode {
+    --indent: 18px;
+    /* Centro del icono de la carpeta que lo contiene. */
+    --guide: calc(16px + (var(--depth) - 1) * var(--indent));
+    position: relative;
+}
+
+.treeNode>.row {
+    padding-left: calc(8px + var(--depth) * var(--indent));
+}
+
+/* Tramo vertical: en el último hijo termina en su rama. */
+.treeNode .treeNode::before,
+.treeNode .treeNode::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: var(--guide);
+    border-left: 1px solid color-mix(in srgb, var(--tree-indentGuidesStroke) 65%, var(--foreground));
+    pointer-events: none;
+}
+
+.treeNode .treeNode:not(:last-child)::before {
+    bottom: 0;
+}
+
+/* Rama hasta el icono, a media altura de la fila (26px). */
+.treeNode .treeNode::after {
+    width: 8px;
+    height: 13px;
+    border-bottom: 1px solid color-mix(in srgb, var(--tree-indentGuidesStroke) 65%, var(--foreground));
+}
+
+.treeNode .treeNode:last-child::after {
+    border-bottom-left-radius: 4px;
+}
+
 .row:hover,
 .stackedRow:hover,
 .docsCommand:enabled:hover {
