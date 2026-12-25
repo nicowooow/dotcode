@@ -1,12 +1,385 @@
 @import "tailwindcss";
 
-:root {
+/*
+ * TEMAS
+ * Cada tema es una paleta corta (--p-*). Mas abajo, un unico mapeo reparte
+ * esa paleta entre las variables de VSCode que usan los componentes.
+ *
+ * Cambiar de tema: <html data-theme="neon">
+ * Valores: nico (por defecto), claro, oscuro, gris, neon, contraste.
+ * Crear uno: copiar un bloque, cambiar el nombre y los colores.
+ */
+
+/* El original (tema por defecto). */
+:root,
+[data-theme="nico"] {
+  color-scheme: dark;
+
+  /* Superficies */
+  --p-bg: #152321;
+  --p-surface: #121e1c;
+  --p-surface-alt: #182826;
+  --p-border: #1e322f;
+  --p-hover: #213834;
+  --p-button: #253e3a;
+  --p-related: #233a36;
+  --p-code-block: #292a1f;
+  --p-shadow: #111111;
+
+  /* Acento y seleccion */
+  --p-accent: #6cb3b5;
+  --p-on-accent: #152321;
+  --p-selection: #3d213e;
+  --p-selection-dim: #2a1f2e;
+  --p-on-selection: #fbfbfb;
+  --p-match: #195a80;
+
+  /* Textos */
+  --p-ink: #ffffff;
+  --p-fg: #cbcbcb;
+  --p-fg-editor: #f8f8f2;
+  --p-fg-muted: #b0a17f;
+  --p-fg-subtle: #657978;
+  --p-fg-button: #ada89c;
+  --p-fg-icon: #6b7e79;
+  --p-fg-disabled: #5b6f6d;
+  --p-fg-faint: #545c5b;
+
+  /* Estados */
+  --p-error: #ff2525;
+  --p-error-bg: #3e2424;
+  --p-warning-bg: #23281b;
+  --p-added: #153315;
+  --p-removed: #1f2f2d;
+  --p-modified: #1b3360;
+
+  /* Terminal y graficos (nombre = clave ansi/charts de VSCode) */
+  --p-red: #e356a7;
+  --p-green: #42e66c;
+  --p-yellow: #efa554;
+  --p-blue: #9b6bdf;
+  --p-magenta: #e64747;
+  --p-cyan: #75d7ec;
+
+  /* Sintaxis */
+  --p-comment: #6a8882;
+  --p-class: #e77fd5;
+  --p-function: #8bd9ff;
+  --p-number: #ea7797;
+  --p-string: #f6e9cb;
+  --p-boolean: #49e7d0;
+  --p-enum: #eec45e;
+}
+
+/* Claro. */
+[data-theme="claro"] {
+  color-scheme: light;
+
+  /* Superficies */
+  --p-bg: #eef1f4;
+  --p-surface: #ffffff;
+  --p-surface-alt: #f6f8fa;
+  --p-border: #d0d7de;
+  --p-hover: #dfe5eb;
+  --p-button: #dce3ea;
+  --p-related: #dbe9f6;
+  --p-code-block: #f3f0e6;
+  --p-shadow: #5b6b7b;
+
+  /* Acento y seleccion */
+  --p-accent: #0b6b74;
+  --p-on-accent: #ffffff;
+  --p-selection: #c5def5;
+  --p-selection-dim: #dde8f2;
+  --p-on-selection: #10202e;
+  --p-match: #ffdf80;
+
+  /* Textos */
+  --p-ink: #1b1f24;
+  --p-fg: #2a3138;
+  --p-fg-editor: #1b1f24;
+  --p-fg-muted: #57606a;
+  --p-fg-subtle: #5f6872;
+  --p-fg-button: #2a3138;
+  --p-fg-icon: #5f6872;
+  --p-fg-disabled: #7b858f;
+  --p-fg-faint: #949da6;
+
+  /* Estados */
+  --p-error: #c4161c;
+  --p-error-bg: #fde4e4;
+  --p-warning-bg: #fff3cd;
+  --p-added: #c9efd2;
+  --p-removed: #fbd3d3;
+  --p-modified: #c6dcfa;
+
+  /* Terminal y graficos (nombre = clave ansi/charts de VSCode) */
+  --p-red: #b3261e;
+  --p-green: #1a6e35;
+  --p-yellow: #8a5300;
+  --p-blue: #1d5fbf;
+  --p-magenta: #8a3fa8;
+  --p-cyan: #0b6a7d;
+
+  /* Sintaxis */
+  --p-comment: #5f6872;
+  --p-class: #93307f;
+  --p-function: #0a5ca8;
+  --p-number: #b02a4c;
+  --p-string: #2c6b2f;
+  --p-boolean: #0a6b60;
+  --p-enum: #7d5a00;
+}
+
+/* Oscuro neutro. */
+[data-theme="oscuro"] {
+  color-scheme: dark;
+
+  /* Superficies */
+  --p-bg: #181818;
+  --p-surface: #1f1f1f;
+  --p-surface-alt: #2a2a2a;
+  --p-border: #333333;
+  --p-hover: #323232;
+  --p-button: #3a3a3a;
+  --p-related: #343a41;
+  --p-code-block: #262626;
+  --p-shadow: #000000;
+
+  /* Acento y seleccion */
+  --p-accent: #4daafc;
+  --p-on-accent: #101820;
+  --p-selection: #0b4a78;
+  --p-selection-dim: #2b3a47;
+  --p-on-selection: #ffffff;
+  --p-match: #6b4f12;
+
+  /* Textos */
+  --p-ink: #ffffff;
+  --p-fg: #cccccc;
+  --p-fg-editor: #e6e6e6;
+  --p-fg-muted: #a8a8a8;
+  --p-fg-subtle: #919191;
+  --p-fg-button: #e0e0e0;
+  --p-fg-icon: #919191;
+  --p-fg-disabled: #767676;
+  --p-fg-faint: #606060;
+
+  /* Estados */
+  --p-error: #ff6b68;
+  --p-error-bg: #4a2020;
+  --p-warning-bg: #3d3315;
+  --p-added: #1f4a2a;
+  --p-removed: #532626;
+  --p-modified: #1d446e;
+
+  /* Terminal y graficos (nombre = clave ansi/charts de VSCode) */
+  --p-red: #f47067;
+  --p-green: #6bc46d;
+  --p-yellow: #e0a84c;
+  --p-blue: #6cb6ff;
+  --p-magenta: #d58fe0;
+  --p-cyan: #56c8d8;
+
+  /* Sintaxis */
+  --p-comment: #919191;
+  --p-class: #e08fd0;
+  --p-function: #7cc7ff;
+  --p-number: #f08ca4;
+  --p-string: #d9b98c;
+  --p-boolean: #56d4be;
+  --p-enum: #e3c26a;
+}
+
+/* Grisaceo, poco saturado. */
+[data-theme="gris"] {
+  color-scheme: dark;
+
+  /* Superficies */
+  --p-bg: #33363a;
+  --p-surface: #2b2d30;
+  --p-surface-alt: #3a3d41;
+  --p-border: #484c52;
+  --p-hover: #454a50;
+  --p-button: #4a4f56;
+  --p-related: #474d55;
+  --p-code-block: #393b3e;
+  --p-shadow: #111111;
+
+  /* Acento y seleccion */
+  --p-accent: #a9bccf;
+  --p-on-accent: #22252a;
+  --p-selection: #56606c;
+  --p-selection-dim: #434a52;
+  --p-on-selection: #ffffff;
+  --p-match: #5f5a3c;
+
+  /* Textos */
+  --p-ink: #f2f2f2;
+  --p-fg: #d6d8da;
+  --p-fg-editor: #e8e9ea;
+  --p-fg-muted: #b9bdc2;
+  --p-fg-subtle: #a6abb1;
+  --p-fg-button: #e3e5e7;
+  --p-fg-icon: #a6abb1;
+  --p-fg-disabled: #8b9097;
+  --p-fg-faint: #7b8087;
+
+  /* Estados */
+  --p-error: #ff9a94;
+  --p-error-bg: #513838;
+  --p-warning-bg: #4a4534;
+  --p-added: #3f5a45;
+  --p-removed: #5e4444;
+  --p-modified: #435a75;
+
+  /* Terminal y graficos (nombre = clave ansi/charts de VSCode) */
+  --p-red: #eb9c97;
+  --p-green: #a3c9a0;
+  --p-yellow: #dcc08a;
+  --p-blue: #a3bfdf;
+  --p-magenta: #ceb0d6;
+  --p-cyan: #9ccbd1;
+
+  /* Sintaxis */
+  --p-comment: #a6abb1;
+  --p-class: #d9b3d0;
+  --p-function: #abcbe4;
+  --p-number: #e3adb8;
+  --p-string: #d8cdb0;
+  --p-boolean: #a0cfc4;
+  --p-enum: #dacb98;
+}
+
+/* Neon sobre violeta oscuro. */
+[data-theme="neon"] {
+  color-scheme: dark;
+
+  /* Superficies */
+  --p-bg: #0d0221;
+  --p-surface: #120632;
+  --p-surface-alt: #1b0b45;
+  --p-border: #3d1a78;
+  --p-hover: #2a1163;
+  --p-button: #32156f;
+  --p-related: #2c1a66;
+  --p-code-block: #1f0d4a;
+  --p-shadow: #000000;
+
+  /* Acento y seleccion */
+  --p-accent: #00f0ff;
+  --p-on-accent: #0d0221;
+  --p-selection: #7a1280;
+  --p-selection-dim: #451056;
+  --p-on-selection: #ffffff;
+  --p-match: #0a5f8a;
+
+  /* Textos */
+  --p-ink: #ffffff;
+  --p-fg: #e4dcff;
+  --p-fg-editor: #f5f0ff;
+  --p-fg-muted: #b8a3f0;
+  --p-fg-subtle: #9a83d6;
+  --p-fg-button: #f0e6ff;
+  --p-fg-icon: #9a83d6;
+  --p-fg-disabled: #7563a8;
+  --p-fg-faint: #5f4f8c;
+
+  /* Estados */
+  --p-error: #ff5470;
+  --p-error-bg: #4a0b2e;
+  --p-warning-bg: #3a2a0a;
+  --p-added: #0b4a3a;
+  --p-removed: #5a0f3c;
+  --p-modified: #1a3a9c;
+
+  /* Terminal y graficos (nombre = clave ansi/charts de VSCode) */
+  --p-red: #ff4f8b;
+  --p-green: #39ff14;
+  --p-yellow: #ffb300;
+  --p-blue: #6f9bff;
+  --p-magenta: #ff4dff;
+  --p-cyan: #00f0ff;
+
+  /* Sintaxis */
+  --p-comment: #9a83d6;
+  --p-class: #ff5ce1;
+  --p-function: #4dd8ff;
+  --p-number: #ff7aa8;
+  --p-string: #f9f871;
+  --p-boolean: #2bffc6;
+  --p-enum: #ffd319;
+}
+
+/* Alto contraste: texto a 7:1 o mas. */
+[data-theme="contraste"] {
+  color-scheme: dark;
+
+  /* Superficies */
+  --p-bg: #000000;
+  --p-surface: #000000;
+  --p-surface-alt: #0a0a0a;
+  --p-border: #ffffff;
+  --p-hover: #2b2b2b;
+  --p-button: #1a1a1a;
+  --p-related: #333333;
+  --p-code-block: #141414;
+  --p-shadow: #000000;
+
+  /* Acento y seleccion */
+  --p-accent: #ffff00;
+  --p-on-accent: #000000;
+  --p-selection: #0037b8;
+  --p-selection-dim: #00246b;
+  --p-on-selection: #ffffff;
+  --p-match: #7a4a00;
+
+  /* Textos */
+  --p-ink: #ffffff;
+  --p-fg: #ffffff;
+  --p-fg-editor: #ffffff;
+  --p-fg-muted: #e6e6e6;
+  --p-fg-subtle: #d4d4d4;
+  --p-fg-button: #ffffff;
+  --p-fg-icon: #ffffff;
+  --p-fg-disabled: #b0b0b0;
+  --p-fg-faint: #a0a0a0;
+
+  /* Estados */
+  --p-error: #ff8a8a;
+  --p-error-bg: #4a0000;
+  --p-warning-bg: #3d3000;
+  --p-added: #005a00;
+  --p-removed: #6e0000;
+  --p-modified: #0037b8;
+
+  /* Terminal y graficos (nombre = clave ansi/charts de VSCode) */
+  --p-red: #ff8a8a;
+  --p-green: #4dff4d;
+  --p-yellow: #ffd24d;
+  --p-blue: #9ecbff;
+  --p-magenta: #ffa3ff;
+  --p-cyan: #66ffff;
+
+  /* Sintaxis */
+  --p-comment: #d4d4d4;
+  --p-class: #ffa3ff;
+  --p-function: #99e0ff;
+  --p-number: #ffb3c6;
+  --p-string: #ffe9a8;
+  --p-boolean: #66ffe0;
+  --p-enum: #ffe14d;
+}
+
+/* Mapeo comun a todos los temas: aqui no van colores, solo --p-*. */
+:root,
+[data-theme] {
   /* Tus variables actuales: se mantienen intactas para no romper
      los usos existentes (html, body>* y lateral-nav.module.css). */
-  --text-color: #ffffff;
-  --bg-color: #152321;
-  --border-color: #1e322f;
-  --fg-color: #6cb3b5;
+  --text-color: var(--p-ink);
+  --bg-color: var(--p-bg);
+  --border-color: var(--p-border);
+  --fg-color: var(--p-accent);
 
   /*
    * Variables del tema de VSCode (tal cual las nombra VSCode:
@@ -14,228 +387,241 @@
    * Ej.: activityBar.background -> var(--activityBar-background)
    * Solo estan las claves activas de "colors" en tu tema (sin las comentadas //).
    */
-  --activityBar-background: #152321;
-  --activityBar-border: #1e322f;
-  --activityBar-foreground: #6cb3b5;
-  --activityBar-inactiveForeground: #6cb3b5bb;
-  --activityBarBadge-background: #6cb3b5;
-  --activityBarBadge-foreground: #152321;
-  --badge-background: #6cb3b5;
-  --badge-foreground: #152321;
-  --breadcrumb-activeSelectionForeground: #8bd9ff;
-  --breadcrumb-focusForeground: #b0a17f;
-  --breadcrumb-foreground: #657978;
-  --button-background: #253e3a;
-  --button-foreground: #ada89c;
-  --button-secondaryBackground: #253e3acc;
-  --button-secondaryForeground: #ada89cbb;
-  --charts-blue: #9b6bdf;
-  --charts-green: #42e66c;
-  --charts-orange: #8bd9ff;
-  --charts-purple: #eec45e;
-  --charts-red: #e356a7;
-  --charts-yellow: #efa554;
-  --checkbox-border: #6b7e79;
-  --checkbox-foreground: #6cb3b5;
-  --debugConsole-errorForeground: #ff2525;
-  --debugConsole-infoForeground: #b0a17f;
-  --debugConsole-sourceForeground: #8bd9ff;
-  --debugExceptionWidget-border: #1e322f;
-  --debugIcon-breakpointCurrentStackframeForeground: #3d213e;
-  --debugIcon-breakpointDisabledForeground: #5b6f6d;
-  --debugIcon-breakpointForeground: #6cb3b5;
-  --debugIcon-breakpointStackframeForeground: #2a1f2e;
-  --debugIcon-breakpointUnverifiedForeground: #545c5b;
-  --debugIcon-continueForeground: #6cb3b5;
-  --debugIcon-restartForeground: #42e66c;
-  --debugIcon-startForeground: #6cb3b5;
-  --debugIcon-stepIntoForeground: #efa554;
-  --debugIcon-stepOutForeground: #75d7ec;
-  --debugIcon-stepOverForeground: #9b6bdf;
-  --debugIcon-stopForeground: #ff2525;
-  --debugTokenExpression-boolean: #49e7d0;
-  --debugTokenExpression-error: #ff2525;
-  --debugTokenExpression-name: #e77fd5;
-  --debugTokenExpression-number: #ea7797;
-  --debugTokenExpression-string: #f6e9cb;
-  --debugTokenExpression-value: #b0a17f;
-  --debugToolBar-background: #121e1c;
-  --debugView-stateLabelBackground: #213834;
-  --debugView-valueChangedHighlight: #3d213e99;
-  --descriptionForeground: #b0a17f;
-  --diffEditor-insertedTextBackground: #15331550;
-  --diffEditor-removedTextBackground: #1f2f2d50;
-  --dropdown-background: #121e1c;
-  --dropdown-border: #1e322f;
-  --dropdown-foreground: #cbcbcb;
-  --editor-background: #121e1c;
-  --editor-findMatchBackground: #3d213e;
-  --editor-findMatchBorder: #6cb3b5;
-  --editor-findMatchHighlightBackground: #195a80aa;
-  --editor-focusedStackFrameHighlightBackground: #2a1f2e;
-  --editor-foreground: #f8f8f2;
-  --editor-lineHighlightBackground: #15232177;
-  --editor-lineHighlightBorder: #15232100;
-  --editor-linkedEditingBackground: #233a36;
-  --editor-selectionBackground: #3d213e;
-  --editor-selectionHighlightBackground: #233a36;
-  --editor-snippetTabstopHighlightBackground: #233a36aa;
-  --editor-stackFrameHighlightBackground: #3d213e;
-  --editor-wordHighlightBackground: #233a36aa;
-  --editor-wordHighlightStrongBackground: #233a36aa;
-  --editorBracketHighlight-foreground1: #f8f8f2;
-  --editorBracketHighlight-foreground2: #eec45e;
-  --editorBracketHighlight-foreground3: #e77fd5;
-  --editorBracketHighlight-foreground4: #8bd9ff;
-  --editorBracketHighlight-foreground5: #eec45e;
-  --editorBracketHighlight-foreground6: #ea7797;
-  --editorBracketHighlight-unexpectedBracket-foreground: #ff2525;
-  --editorBracketMatch-border: #6cb3b5;
-  --editorCursor-background: #121e1c;
-  --editorCursor-foreground: #6cb3b5;
-  --editorError-border: #3e2424;
-  --editorError-foreground: #ff2525;
-  --editorGroup-border: #1e322f;
-  --editorGroup-dropBackground: #233a36aa;
-  --editorGroupHeader-tabsBackground: #121e1c;
-  --editorGutter-addedBackground: #153315;
-  --editorGutter-background: #00000000;
-  --editorGutter-deletedBackground: #1f2f2d;
-  --editorGutter-modifiedBackground: #1b3360;
-  --editorHint-border: #1e322f;
-  --editorHoverWidget-border: #1e322f;
-  --editorInfo-border: #1e322f;
-  --editorLineNumber-activeForeground: #6cb3b5;
-  --editorLineNumber-foreground: #657978;
-  --editorOverviewRuler-border: #1e322f;
-  --editorOverviewRuler-findMatchForeground: #2a1f2e;
-  --editorSuggestWidget-background: #121e1c;
-  --editorSuggestWidget-border: #121e1c;
-  --editorUnnecessaryCode-border: #545c5b;
-  --editorWarning-border: #1e322f;
-  --editorWidget-background: #121e1c;
-  --editorWidget-border: #6cb3b5;
-  --errorForeground: #ff2525;
-  --focusBorder: #1e322f;
-  --foreground: #cbcbcb;
-  --gitDecoration-ignoredResourceForeground: #5b6f6d;
-  --gitDecoration-modifiedResourceForeground: #6cb3b5;
-  --input-background: #182826aa;
-  --input-border: #1e322f;
-  --input-placeholderForeground: #b0a17f;
-  --inputOption-activeBorder: #1e322f;
-  --inputValidation-errorBackground: #3e2424;
-  --inputValidation-errorForeground: #ff2525;
-  --inputValidation-warningBackground: #23281b;
-  --keybindingLabel-background: #253e3a;
-  --keybindingLabel-bottomBorder: #1e322f;
-  --keybindingLabel-foreground: #ada89c;
-  --list-activeSelectionBackground: #3d213e;
-  --list-activeSelectionForeground: #fbfbfb;
-  --list-deemphasizedForeground: #b0a17f;
-  --list-errorForeground: #ff2525;
-  --list-focusBackground: #3d213e;
-  --list-focusForeground: #fbfbfb;
-  --list-highlightForeground: #6cb3b5;
-  --list-hoverBackground: #3d213e7a;
-  --list-inactiveSelectionBackground: #2a1f2e99;
-  --list-inactiveSelectionForeground: #cbcbcb;
-  --list-invalidItemForeground: #5b6f6d;
-  --merge-border: #1e322f;
-  --minimap-errorHighlight: #ff2525aa;
-  --minimap-selectionHighlight: #3d213e;
-  --notificationCenter-border: #1e322f;
-  --notificationToast-border: #6cb3b59a;
-  --notifications-background: #121e1c80;
-  --notifications-border: #1e322f;
-  --panel-background: #121e1c;
-  --panel-border: #1e322f;
-  --panelSection-dropBackground: #233a36aa;
-  --panelSectionHeader-background: #121e1c;
-  --panelTitle-activeBorder: #6cb3b5;
-  --panelTitle-activeForeground: #cbcbcb;
-  --panelTitle-inactiveForeground: #cbcbcb;
-  --peekView-border: #6cb3b5;
-  --peekViewEditor-background: #292a1f;
-  --peekViewEditor-matchHighlightBackground: #2a1f2e;
-  --peekViewEditorGutter-background: #292a1f;
-  --peekViewResult-background: #182826;
-  --peekViewResult-fileForeground: #b0a17f;
-  --peekViewResult-matchHighlightBackground: #2a1f2e;
-  --peekViewResult-selectionBackground: #3d213e;
-  --peekViewTitle-background: #121e1c;
-  --peekViewTitleDescription-foreground: #b0a17f;
-  --peekViewTitleLabel-foreground: #cbcbcb;
-  --pickerGroup-border: #1e322f;
-  --pickerGroup-foreground: #b0a17f;
-  --progressBar-background: #6cb3b5;
-  --quickInput-foreground: #cbcbcb;
-  --scrollbar-shadow: #1111113a;
-  --scrollbarSlider-activeBackground: #6cb3b59a;
-  --scrollbarSlider-background: #6cb3b55a;
-  --scrollbarSlider-hoverBackground: #6cb3b59a;
-  --searchEditor-findMatchBackground: #195a80;
-  --selection-background: #3d213e;
-  --settings-focusedRowBackground: #213834;
-  --settings-modifiedItemIndicator: #6cb3b5;
-  --settings-sashBorder: #1e322f;
-  --sideBar-background: #121e1c;
-  --sideBar-border: #1e322f;
-  --sideBarSectionHeader-background: #152321;
-  --statusBar-background: #6cb3b5;
-  --statusBar-border: #1e322f;
-  --statusBar-debuggingBackground: #6cb3b5;
-  --statusBar-noFolderBackground: #6cb3b5;
-  --statusBarItem-prominentBackground: #3d213eaa;
-  --statusBarItem-prominentForeground: #fbfbfb;
-  --statusBarItem-remoteBackground: #3d213e;
-  --statusBarItem-remoteForeground: #fbfbfb;
-  --symbolIcon-arrayForeground: #ea7797;
-  --symbolIcon-booleanForeground: #49e7d0;
-  --symbolIcon-classForeground: #e77fd5;
-  --symbolIcon-colorForeground: #6cb3b5;
-  --symbolIcon-constantForeground: #ea7797;
-  --symbolIcon-constructorForeground: #e77fd5;
-  --symbolIcon-enumeratorForeground: #eec45e;
-  --symbolIcon-enumeratorMemberForeground: #ea7797;
-  --symbolIcon-eventForeground: #6cb3b5;
-  --symbolIcon-fieldForeground: #eec45e;
-  --symbolIcon-fileForeground: #6b7e79;
-  --symbolIcon-folderForeground: #6b7e79;
-  --symbolIcon-functionForeground: #8bd9ff;
-  --symbolIcon-interfaceForeground: #f6e9cb;
-  --tab-activeBackground: #213834;
-  --tab-activeBorder: #6cb3b5;
-  --tab-border: #1e322f;
-  --tab-hoverBackground: #213834aa;
-  --tab-inactiveBackground: #121e1c;
-  --terminal-ansiBlue: #9b6bdf;
-  --terminal-ansiCyan: #75d7ec;
-  --terminal-ansiGreen: #42e66c;
-  --terminal-ansiMagenta: #e64747;
-  --terminal-ansiRed: #e356a7;
-  --terminal-ansiYellow: #efa554;
-  --terminalCursor-background: #121e1c;
-  --terminalCursor-foreground: #6cb3b5;
-  --testing-iconErrored: #ff2525;
-  --testing-iconFailed: #ff2525;
-  --testing-runAction: #6cb3b5;
-  --textBlockQuote-background: #292a1f;
-  --textBlockQuote-border: #1e322f;
-  --textCodeBlock-background: #292a1f;
-  --textLink-activeForeground: #6cb3b5;
-  --textLink-foreground: #6cb3b5aa;
-  --textSeparator-foreground: #1e322f;
-  --titleBar-activeBackground: #121e1c;
-  --titleBar-border: #1e322f;
-  --titleBar-inactiveBackground: #121e1c;
-  --toolbar-activeBackground: #213834;
-  --toolbar-hoverBackground: #213834;
-  --toolbar-hoverOutline: #213834;
-  --tree-indentGuidesStroke: #1e322f;
-  --welcomePage-tileBackground: #292a1faa;
-  --welcomePage-tileHoverBackground: #3d213eaa;
-  --widget-shadow: #1111115a;
+  /* Colores del codigo (en VSCode van en tokenColors, no en colors). */
+  --syntax-comment: var(--p-comment);
+  --syntax-string: var(--p-string);
+  --syntax-keyword: var(--p-boolean);
+  --syntax-number: var(--p-number);
+  --syntax-function: var(--p-function);
+  --syntax-type: var(--p-enum);
+
+  /* Propia de DotCode: texto sobre toolbar.hoverBackground. */
+  --toolbar-hoverForeground: var(--p-on-selection);
+
+  --activityBar-background: var(--p-bg);
+  --activityBar-border: var(--p-border);
+  --activityBar-foreground: var(--p-accent);
+  --activityBar-inactiveForeground: color-mix(in srgb, var(--p-accent) 73.3%, transparent);
+  --activityBarBadge-background: var(--p-accent);
+  --activityBarBadge-foreground: var(--p-on-accent);
+  --badge-background: var(--p-accent);
+  --badge-foreground: var(--p-on-accent);
+  --breadcrumb-activeSelectionForeground: var(--p-function);
+  --breadcrumb-focusForeground: var(--p-fg-muted);
+  --breadcrumb-foreground: var(--p-fg-subtle);
+  --button-background: var(--p-button);
+  --button-foreground: var(--p-fg-button);
+  --button-secondaryBackground: color-mix(in srgb, var(--p-button) 80%, transparent);
+  --button-secondaryForeground: color-mix(in srgb, var(--p-fg-button) 73.3%, transparent);
+  --charts-blue: var(--p-blue);
+  --charts-green: var(--p-green);
+  --charts-orange: var(--p-function);
+  --charts-purple: var(--p-enum);
+  --charts-red: var(--p-red);
+  --charts-yellow: var(--p-yellow);
+  --checkbox-border: var(--p-fg-icon);
+  --checkbox-foreground: var(--p-accent);
+  --debugConsole-errorForeground: var(--p-error);
+  --debugConsole-infoForeground: var(--p-fg-muted);
+  --debugConsole-sourceForeground: var(--p-function);
+  --debugExceptionWidget-border: var(--p-border);
+  --debugIcon-breakpointCurrentStackframeForeground: var(--p-selection);
+  --debugIcon-breakpointDisabledForeground: var(--p-fg-disabled);
+  --debugIcon-breakpointForeground: var(--p-accent);
+  --debugIcon-breakpointStackframeForeground: var(--p-selection-dim);
+  --debugIcon-breakpointUnverifiedForeground: var(--p-fg-faint);
+  --debugIcon-continueForeground: var(--p-accent);
+  --debugIcon-restartForeground: var(--p-green);
+  --debugIcon-startForeground: var(--p-accent);
+  --debugIcon-stepIntoForeground: var(--p-yellow);
+  --debugIcon-stepOutForeground: var(--p-cyan);
+  --debugIcon-stepOverForeground: var(--p-blue);
+  --debugIcon-stopForeground: var(--p-error);
+  --debugTokenExpression-boolean: var(--p-boolean);
+  --debugTokenExpression-error: var(--p-error);
+  --debugTokenExpression-name: var(--p-class);
+  --debugTokenExpression-number: var(--p-number);
+  --debugTokenExpression-string: var(--p-string);
+  --debugTokenExpression-value: var(--p-fg-muted);
+  --debugToolBar-background: var(--p-surface);
+  --debugView-stateLabelBackground: var(--p-hover);
+  --debugView-valueChangedHighlight: color-mix(in srgb, var(--p-selection) 60%, transparent);
+  --descriptionForeground: var(--p-fg-muted);
+  --diffEditor-insertedTextBackground: color-mix(in srgb, var(--p-added) 31.4%, transparent);
+  --diffEditor-removedTextBackground: color-mix(in srgb, var(--p-removed) 31.4%, transparent);
+  --dropdown-background: var(--p-surface);
+  --dropdown-border: var(--p-border);
+  --dropdown-foreground: var(--p-fg);
+  --editor-background: var(--p-surface);
+  --editor-findMatchBackground: var(--p-selection);
+  --editor-findMatchBorder: var(--p-accent);
+  --editor-findMatchHighlightBackground: color-mix(in srgb, var(--p-match) 66.7%, transparent);
+  --editor-focusedStackFrameHighlightBackground: var(--p-selection-dim);
+  --editor-foreground: var(--p-fg-editor);
+  --editor-lineHighlightBackground: color-mix(in srgb, var(--p-bg) 46.7%, transparent);
+  --editor-lineHighlightBorder: transparent;
+  --editor-linkedEditingBackground: var(--p-related);
+  --editor-selectionBackground: var(--p-selection);
+  --editor-selectionHighlightBackground: var(--p-related);
+  --editor-snippetTabstopHighlightBackground: color-mix(in srgb, var(--p-related) 66.7%, transparent);
+  --editor-stackFrameHighlightBackground: var(--p-selection);
+  --editor-wordHighlightBackground: color-mix(in srgb, var(--p-related) 66.7%, transparent);
+  --editor-wordHighlightStrongBackground: color-mix(in srgb, var(--p-related) 66.7%, transparent);
+  --editorBracketHighlight-foreground1: var(--p-fg-editor);
+  --editorBracketHighlight-foreground2: var(--p-enum);
+  --editorBracketHighlight-foreground3: var(--p-class);
+  --editorBracketHighlight-foreground4: var(--p-function);
+  --editorBracketHighlight-foreground5: var(--p-enum);
+  --editorBracketHighlight-foreground6: var(--p-number);
+  --editorBracketHighlight-unexpectedBracket-foreground: var(--p-error);
+  --editorBracketMatch-border: var(--p-accent);
+  --editorCursor-background: var(--p-surface);
+  --editorCursor-foreground: var(--p-accent);
+  --editorError-border: var(--p-error-bg);
+  --editorError-foreground: var(--p-error);
+  --editorGroup-border: var(--p-border);
+  --editorGroup-dropBackground: color-mix(in srgb, var(--p-related) 66.7%, transparent);
+  --editorGroupHeader-tabsBackground: var(--p-surface);
+  --editorGutter-addedBackground: var(--p-added);
+  --editorGutter-background: transparent;
+  --editorGutter-deletedBackground: var(--p-removed);
+  --editorGutter-modifiedBackground: var(--p-modified);
+  --editorHint-border: var(--p-border);
+  --editorHoverWidget-border: var(--p-border);
+  --editorInfo-border: var(--p-border);
+  --editorLineNumber-activeForeground: var(--p-accent);
+  --editorLineNumber-foreground: var(--p-fg-subtle);
+  --editorOverviewRuler-border: var(--p-border);
+  --editorOverviewRuler-findMatchForeground: var(--p-selection-dim);
+  --editorSuggestWidget-background: var(--p-surface);
+  --editorSuggestWidget-border: var(--p-surface);
+  --editorUnnecessaryCode-border: var(--p-fg-faint);
+  --editorWarning-border: var(--p-border);
+  --editorWidget-background: var(--p-surface);
+  --editorWidget-border: var(--p-accent);
+  --errorForeground: var(--p-error);
+  --focusBorder: var(--p-border);
+  --foreground: var(--p-fg);
+  --gitDecoration-ignoredResourceForeground: var(--p-fg-disabled);
+  --gitDecoration-modifiedResourceForeground: var(--p-accent);
+  --input-background: color-mix(in srgb, var(--p-surface-alt) 66.7%, transparent);
+  --input-border: var(--p-border);
+  --input-placeholderForeground: var(--p-fg-muted);
+  --inputOption-activeBorder: var(--p-border);
+  --inputValidation-errorBackground: var(--p-error-bg);
+  --inputValidation-errorForeground: var(--p-error);
+  --inputValidation-warningBackground: var(--p-warning-bg);
+  --keybindingLabel-background: var(--p-button);
+  --keybindingLabel-bottomBorder: var(--p-border);
+  --keybindingLabel-foreground: var(--p-fg-button);
+  --list-activeSelectionBackground: var(--p-selection);
+  --list-activeSelectionForeground: var(--p-on-selection);
+  --list-deemphasizedForeground: var(--p-fg-muted);
+  --list-errorForeground: var(--p-error);
+  --list-focusBackground: var(--p-selection);
+  --list-focusForeground: var(--p-on-selection);
+  --list-highlightForeground: var(--p-accent);
+  --list-hoverBackground: color-mix(in srgb, var(--p-selection) 47.8%, transparent);
+  --list-inactiveSelectionBackground: color-mix(in srgb, var(--p-selection-dim) 60%, transparent);
+  --list-inactiveSelectionForeground: var(--p-fg);
+  --list-invalidItemForeground: var(--p-fg-disabled);
+  --merge-border: var(--p-border);
+  --minimap-errorHighlight: color-mix(in srgb, var(--p-error) 66.7%, transparent);
+  --minimap-selectionHighlight: var(--p-selection);
+  --notificationCenter-border: var(--p-border);
+  --notificationToast-border: color-mix(in srgb, var(--p-accent) 60.4%, transparent);
+  --notifications-background: color-mix(in srgb, var(--p-surface) 50.2%, transparent);
+  --notifications-border: var(--p-border);
+  --panel-background: var(--p-surface);
+  --panel-border: var(--p-border);
+  --panelSection-dropBackground: color-mix(in srgb, var(--p-related) 66.7%, transparent);
+  --panelSectionHeader-background: var(--p-surface);
+  --panelTitle-activeBorder: var(--p-accent);
+  --panelTitle-activeForeground: var(--p-fg);
+  --panelTitle-inactiveForeground: var(--p-fg);
+  --peekView-border: var(--p-accent);
+  --peekViewEditor-background: var(--p-code-block);
+  --peekViewEditor-matchHighlightBackground: var(--p-selection-dim);
+  --peekViewEditorGutter-background: var(--p-code-block);
+  --peekViewResult-background: var(--p-surface-alt);
+  --peekViewResult-fileForeground: var(--p-fg-muted);
+  --peekViewResult-matchHighlightBackground: var(--p-selection-dim);
+  --peekViewResult-selectionBackground: var(--p-selection);
+  --peekViewTitle-background: var(--p-surface);
+  --peekViewTitleDescription-foreground: var(--p-fg-muted);
+  --peekViewTitleLabel-foreground: var(--p-fg);
+  --pickerGroup-border: var(--p-border);
+  --pickerGroup-foreground: var(--p-fg-muted);
+  --progressBar-background: var(--p-accent);
+  --quickInput-foreground: var(--p-fg);
+  --scrollbar-shadow: color-mix(in srgb, var(--p-shadow) 22.7%, transparent);
+  --scrollbarSlider-activeBackground: color-mix(in srgb, var(--p-accent) 60.4%, transparent);
+  --scrollbarSlider-background: color-mix(in srgb, var(--p-accent) 35.3%, transparent);
+  --scrollbarSlider-hoverBackground: color-mix(in srgb, var(--p-accent) 60.4%, transparent);
+  --searchEditor-findMatchBackground: var(--p-match);
+  --selection-background: var(--p-selection);
+  --settings-focusedRowBackground: var(--p-hover);
+  --settings-modifiedItemIndicator: var(--p-accent);
+  --settings-sashBorder: var(--p-border);
+  --sideBar-background: var(--p-surface);
+  --sideBar-border: var(--p-border);
+  --sideBarSectionHeader-background: var(--p-bg);
+  --statusBar-background: var(--p-accent);
+  --statusBar-border: var(--p-border);
+  --statusBar-foreground: var(--p-on-accent);
+  --statusBar-debuggingBackground: var(--p-accent);
+  --statusBar-noFolderBackground: var(--p-accent);
+  --statusBarItem-prominentBackground: color-mix(in srgb, var(--p-selection) 66.7%, transparent);
+  --statusBarItem-prominentForeground: var(--p-on-selection);
+  --statusBarItem-remoteBackground: var(--p-selection);
+  --statusBarItem-remoteForeground: var(--p-on-selection);
+  --symbolIcon-arrayForeground: var(--p-number);
+  --symbolIcon-booleanForeground: var(--p-boolean);
+  --symbolIcon-classForeground: var(--p-class);
+  --symbolIcon-colorForeground: var(--p-accent);
+  --symbolIcon-constantForeground: var(--p-number);
+  --symbolIcon-constructorForeground: var(--p-class);
+  --symbolIcon-enumeratorForeground: var(--p-enum);
+  --symbolIcon-enumeratorMemberForeground: var(--p-number);
+  --symbolIcon-eventForeground: var(--p-accent);
+  --symbolIcon-fieldForeground: var(--p-enum);
+  --symbolIcon-fileForeground: var(--p-fg-icon);
+  --symbolIcon-folderForeground: var(--p-fg-icon);
+  --symbolIcon-functionForeground: var(--p-function);
+  --symbolIcon-interfaceForeground: var(--p-string);
+  --tab-activeBackground: var(--p-hover);
+  --tab-activeBorder: var(--p-accent);
+  --tab-border: var(--p-border);
+  --tab-hoverBackground: color-mix(in srgb, var(--p-hover) 66.7%, transparent);
+  --tab-inactiveBackground: var(--p-surface);
+  --terminal-ansiBlue: var(--p-blue);
+  --terminal-ansiCyan: var(--p-cyan);
+  --terminal-ansiGreen: var(--p-green);
+  --terminal-ansiMagenta: var(--p-magenta);
+  --terminal-ansiRed: var(--p-red);
+  --terminal-ansiYellow: var(--p-yellow);
+  --terminalCursor-background: var(--p-surface);
+  --terminalCursor-foreground: var(--p-accent);
+  --testing-iconErrored: var(--p-error);
+  --testing-iconFailed: var(--p-error);
+  --testing-runAction: var(--p-accent);
+  --textBlockQuote-background: var(--p-code-block);
+  --textBlockQuote-border: var(--p-border);
+  --textCodeBlock-background: var(--p-code-block);
+  --textLink-activeForeground: var(--p-accent);
+  --textLink-foreground: color-mix(in srgb, var(--p-accent) 66.7%, transparent);
+  --textSeparator-foreground: var(--p-border);
+  --titleBar-activeBackground: var(--p-surface);
+  --titleBar-activeForeground: var(--p-fg);
+  --titleBar-border: var(--p-border);
+  --titleBar-inactiveBackground: var(--p-surface);
+  --toolbar-activeBackground: var(--p-hover);
+  --toolbar-hoverBackground: var(--p-hover);
+  --toolbar-hoverOutline: var(--p-hover);
+  --tree-indentGuidesStroke: var(--p-border);
+  --welcomePage-tileBackground: color-mix(in srgb, var(--p-code-block) 66.7%, transparent);
+  --welcomePage-tileHoverBackground: color-mix(in srgb, var(--p-selection) 66.7%, transparent);
+  --widget-shadow: color-mix(in srgb, var(--p-shadow) 35.3%, transparent);
 }
 
 html {
@@ -245,6 +631,9 @@ html {
 }
 
 #root {
+  /* Alto fijo: cada panel del IDE lleva su propio scroll. */
+  height: 100dvh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: .2rem;
@@ -253,6 +642,38 @@ html {
     border: 1px solid var(--border-color);
   }
 
+}
+
+/* Atajos de teclado en menus, paleta y documentacion. */
+kbd {
+  flex: none;
+  padding: 0 5px;
+  border-radius: 4px;
+  background-color: var(--keybindingLabel-background);
+  color: var(--keybindingLabel-foreground);
+  font-family: inherit;
+  font-size: 11px;
+}
+
+:is(button, [role="tab"], [role="separator"]):focus-visible {
+  outline: 1px solid var(--editorWidget-border);
+  outline-offset: -1px;
+}
+
+/* Ajuste "Animar paneles y pestañas" desactivado. */
+[data-animations="off"] * {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Durante un arrastre (part-drag.tsx) manda su cursor. */
+[data-dragging] * {
+  cursor: grabbing !important;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbarSlider-background) transparent;
 }
 
 .btn-svg {
