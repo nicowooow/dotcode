@@ -1,0 +1,482 @@
+/* Panel Base de datos. Lo común a los paneles está en views.module.css. */
+
+.view {
+    height: 100%;
+    container-type: inline-size;
+}
+
+/* Estrecho, el trabajo va debajo del árbol; ancho, al lado. */
+.layout {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.view>.layout>[role="separator"] {
+    display: none;
+}
+
+@container (min-width: 560px) {
+    .layout {
+        height: 100%;
+        flex-direction: row;
+        gap: 4px;
+    }
+
+    .explorer {
+        flex: 0 0 240px;
+        min-width: 0;
+        overflow-y: auto;
+    }
+
+    .view>.layout>[role="separator"] {
+        display: block;
+    }
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.strip {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border-bottom: 1px solid var(--sideBar-border);
+}
+
+.tabs {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.tab {
+    flex: none;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid transparent;
+    opacity: 0.7;
+}
+
+.tab[data-active] {
+    border-color: var(--activityBar-foreground);
+    opacity: 1;
+}
+
+.tab>[role="tab"] {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 4px 6px 8px;
+}
+
+.close {
+    padding: 5px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.close:hover {
+    background-color: var(--toolbar-hoverBackground);
+}
+
+.work {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    gap: 6px;
+}
+
+.editor {
+    flex: none;
+    display: flex;
+    overflow: hidden;
+    border: 1px solid var(--input-border);
+    border-radius: 5px;
+    background-color: var(--editor-background);
+}
+
+.filter {
+    flex: 1 1 160px;
+    min-width: 0;
+}
+
+.filter input {
+    resize: none;
+}
+
+.copy {
+    margin-left: auto;
+    padding: 4px 6px;
+    border-radius: 5px;
+    background-color: var(--input-background);
+    color: var(--foreground);
+    font-size: 12px;
+}
+
+.link {
+    color: var(--textLink-foreground);
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.error {
+    max-height: 30%;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    user-select: text;
+}
+
+.history {
+    flex: 0 1 280px;
+    min-width: 140px;
+    overflow-y: auto;
+    padding-left: 6px;
+    border-left: 1px solid var(--sideBar-border);
+}
+
+.history button {
+    width: 100%;
+}
+
+.value {
+    flex: none;
+    max-height: 32%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 8px;
+    border: 1px solid var(--input-border);
+    border-radius: 5px;
+}
+
+.value pre,
+.confirm pre {
+    overflow: auto;
+    font-family: var(--editor-fontFamily, "JetBrains Mono", "Cascadia Code", Consolas, monospace);
+    font-size: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    user-select: text;
+}
+
+.confirm details {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+.confirm pre {
+    max-height: 120px;
+    padding-top: 6px;
+}
+
+.connection {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    border-radius: 5px;
+}
+
+.connection:hover {
+    background-color: var(--list-hoverBackground);
+}
+
+.connection[data-active] {
+    background-color: var(--list-activeSelectionBackground);
+    color: var(--list-activeSelectionForeground);
+}
+
+.connectionName {
+    flex: 1 1 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px;
+    text-align: left;
+}
+
+.dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--descriptionForeground);
+    border-radius: 50%;
+}
+
+.dot[data-status="connected"] {
+    border-color: var(--charts-green);
+    background-color: var(--charts-green);
+}
+
+.dot[data-status="connecting"] {
+    border-color: var(--charts-yellow);
+    background-color: var(--charts-yellow);
+}
+
+.dot[data-status="failed"] {
+    border-color: var(--errorForeground);
+    background-color: var(--errorForeground);
+}
+
+.ellipsis,
+.ellipsis small {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ellipsis small {
+    opacity: 0.75;
+    font-size: 11px;
+}
+
+/* Bajo el nombre, alineados con él. */
+.connection>.connectionName+.small {
+    margin-left: 18px;
+}
+
+.small {
+    flex: none;
+    padding: 4px 6px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.small:disabled {
+    opacity: 0.45;
+}
+
+.small[aria-pressed="true"],
+.small:enabled:hover {
+    background-color: var(--toolbar-hoverBackground);
+    color: var(--toolbar-hoverForeground);
+}
+
+.password,
+.inline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.password {
+    padding: 4px 0;
+}
+
+.password button,
+.inline button {
+    flex: none;
+}
+
+.tables {
+    padding: 2px 0 6px 8px;
+}
+
+.table {
+    display: flex;
+    align-items: center;
+}
+
+.table>:last-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.chevron {
+    flex: none;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+.chevron:disabled {
+    visibility: hidden;
+}
+
+.chevron[aria-expanded="true"] svg {
+    rotate: 90deg;
+}
+
+.columns {
+    padding-left: 28px;
+    font-size: 12px;
+}
+
+.columns li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 1px 0;
+}
+
+.columns b {
+    color: var(--charts-yellow);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.columns i {
+    color: var(--textLink-foreground);
+    font-size: 11px;
+}
+
+.columns span {
+    margin-left: auto;
+    padding-right: 8px;
+}
+
+.console {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 2px 4px;
+}
+
+.result {
+    font-family: var(--editor-fontFamily, "JetBrains Mono", "Cascadia Code", Consolas, monospace);
+    font-size: 12px;
+}
+
+.bar {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.confirm {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border: 1px solid var(--charts-yellow);
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.result:focus-visible {
+    outline: 1px solid var(--activityBar-foreground);
+}
+
+.result {
+    flex: 1;
+    min-height: 90px;
+    overflow: auto;
+    border: 1px solid var(--input-border);
+    border-radius: 5px;
+    user-select: text;
+}
+
+.result :is(th, td) {
+    max-width: 320px;
+    overflow: hidden;
+    padding: 3px 10px;
+    border-right: 1px solid var(--input-border);
+    border-bottom: 1px solid var(--input-border);
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.result th {
+    position: sticky;
+    top: 0;
+    background-color: var(--editorWidget-background);
+    font-weight: 600;
+}
+
+.result [data-null] {
+    color: var(--descriptionForeground);
+    font-style: italic;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 12px;
+}
+
+.server {
+    display: grid;
+    grid-template-columns: 1fr 76px;
+    gap: 6px;
+}
+
+.result th button {
+    font-weight: 600;
+}
+
+.result th b {
+    color: var(--charts-yellow);
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.result td.rowNumber,
+.result th.rowNumber {
+    color: var(--editorLineNumber-foreground);
+    text-align: right;
+}
+
+/* El número se cambia por una × al ir a borrar la fila. */
+.rowNumber button {
+    min-width: 2ch;
+    text-align: right;
+}
+
+.rowNumber button:is(:hover, :focus-visible) span {
+    display: none;
+}
+
+.rowNumber button:is(:hover, :focus-visible)::after {
+    content: "×";
+    color: var(--errorForeground);
+}
+
+.result td[aria-selected="true"] {
+    outline: 1px solid var(--activityBar-foreground);
+    outline-offset: -1px;
+}
+
+.result td input {
+    width: 100%;
+    min-width: 80px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    outline: none;
+}
+
+.result [data-changed] {
+    background-color: color-mix(in srgb, var(--charts-yellow) 22%, transparent);
+}
+
+.result tr[data-edit="insert"] {
+    background-color: color-mix(in srgb, var(--charts-green) 14%, transparent);
+}
+
+.result tr[data-edit="delete"] {
+    background-color: color-mix(in srgb, var(--errorForeground) 16%, transparent);
+    text-decoration: line-through;
+}
