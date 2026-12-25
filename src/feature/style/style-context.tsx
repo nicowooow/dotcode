@@ -5,6 +5,7 @@ import {
   useLayoutEffect,
   useState,
 } from "react";
+import { applyBackground } from "./background";
 import {
   CUSTOM_THEMES_KEY,
   applyCustomThemes,
@@ -44,6 +45,7 @@ export function StyleProvider({ children }: IStyleProviderProps) {
   // Antes de pintar, para que no se vea un instante el tema por defecto.
   useLayoutEffect(() => applyCustomThemes(customThemes), [customThemes]);
   useLayoutEffect(() => applySettings(settings), [settings]);
+  useEffect(() => void applyBackground(settings), [settings]);
 
   // El evento storage avisa de los cambios hechos en las otras ventanas.
   useEffect(() => {
