@@ -1,0 +1,78 @@
+/* Panel de snippets. Lo común a los paneles está en views.module.css. */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--descriptionForeground);
+    font-size: 12px;
+}
+
+.check input {
+    accent-color: var(--activityBar-foreground);
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    border-radius: 5px;
+}
+
+.item>button:first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.small {
+    flex: none;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.small:hover {
+    background-color: var(--toolbar-hoverBackground);
+    color: var(--toolbar-hoverForeground);
+}
+
+/* Editar y Borrar solo aparecen al ir a usarlos; el hueco no se mueve. */
+.item:not(:hover, :focus-within) .small {
+    opacity: 0;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 12px;
+}
+
+/* El editor ocupa el panel entero, con los botones siempre a la vista. */
+.codePanel {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    min-height: 160px;
+}
+
+.body {
+    min-height: 120px;
+    font-family: var(--editor-fontFamily, "JetBrains Mono", "Cascadia Code", Consolas, monospace);
+    white-space: pre;
+    overflow-x: auto;
+    tab-size: 2;
+}
+
+.provided summary {
+    padding: 4px 0;
+    color: var(--activityBar-foreground);
+    font-weight: 600;
+}
